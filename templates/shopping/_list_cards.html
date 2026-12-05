@@ -1,0 +1,18 @@
+{# Grid of list cards. Expects: lists #}
+<div class="grid grid-3">
+    {% for l in lists %}
+        <a class="card card-link" href="{{ l.get_absolute_url }}">
+            <div class="actions" style="justify-content: space-between">
+                <h3>{{ l.name }}</h3>
+                {% if l.budget_status == 'over' %}<span class="badge badge-red">Over budget</span>
+                {% elif l.budget_status == 'warn' %}<span class="badge badge-amber">Near limit</span>
+                {% else %}<span class="badge badge-green">On budget</span>{% endif %}
+            </div>
+            <p class="small muted" style="margin: 0">
+                {{ l.items.all|length }} item{{ l.items.all|length|pluralize }}
+                {% if l.shopping_date %} · {{ l.shopping_date|date:"M j" }}{% endif %}
+            </p>
+            {% include "shopping/_budget.html" %}
+        </a>
+    {% endfor %}
+</div>

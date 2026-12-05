@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+
+{% block title %}{{ shopping_list.name }} - SulitRoute{% endblock %}
+
+{% block content %}
+{% with l=shopping_list %}
+<p class="small"><a href="{% if can_edit %}{% url 'shopping:list_index' %}{% else %}{% url 'shopping:admin_list_index' %}{% endif %}">← Back to lists</a></p>
+
+<div class="page-head">
+    <div>
+        <h1>{{ l.name }}</h1>
+        <p class="muted">
+            {% if not can_edit %}Owned by {{ l.owner.username }} · {% endif %}
+            {% if l.shopping_date %}Shopping on {{ l.shopping_date|date:"D, M j, Y" }}{% else %}No date set{% endif %}
+        </p>
+    </div>
+    {% if can_edit %}
+    <div class="actions">
+        <a class="btn btn-outline" href="{% url 'shopping:list_edit' l.pk %}">Edit list</a>
+        <a class="btn btn-ghost" href="{% url 'shopping:list_delete' l.pk %}">Delete</a>
+    </div>
+    {% endif %}
+</div>
+
+<div class="grid grid-3">
+    <div class="card stat">
+        <div class="stat-label">Budget</div>
+        <div class="stat-value">₱{{ l.budget|floatformat:2 }}</div>
+    </div>
+    <div class="card stat">
+        <div class="stat-label">Estimated total</div>
+        <div class="stat-value">₱{{ l.estimated_total|floatformat:2 }}</div>
+    </div>
+    <div class="card stat">
+        <div class="stat-label">{% if l.is_over_budget %}Over budget by{% else %}Remaining{% endif %}</div>
+        <div class="stat-value" style="color: {% if l.is_over_budget %}var(--red-700){% else %}var(--green-700){% endif %}">
+            ₱{% if l.is_over_budget %}{{ l.over_by|floatformat:2 }}{% else %}{{ l.remaining|floatformat:2 }}{% endif %}
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    {% include "shopping/_budget.html" %}
+    {% if l.notes %}<p class="small" style="margin-bottom: 0">{{ l.notes|linebreaksbr }}</p>{% endif %}
+</div>
+
+<div class="card">
+    <h2>Items</h2>
+    {% if items %}
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    {% if can_edit %}<th scope="col"><span class="hide-sm">Bought</span></th>{% endif %}
+                    <th scope="col">Item</th>
+                    <th scope="col" class="hide-sm">Category</th>
+                    <th scope="col" class="num">Qty</th>
+                    <th scope="col" class="num">Price</th>
+                    <th scope="col" class="num">Subtotal</th>
+                    {% if can_edit %}<th scope="col"><span class="hide-sm">Actions</span></th>{% endif %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in items %}
+                <tr{% if item.is_bought %} class="done"{% endif %}>
+                    {% if can_edit %}
+                    <td>
+                        <form class="inline" method="post" action="{% url 'shopping:item_toggle' l.pk item.pk %}">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-sm {% if item.is_bought %}btn{% else %}btn-outline{% endif %}"
+                                    aria-label="Mark {{ item.name }} as {% if item.is_bought %}not bought{% else %}bought{% endif %}">
+                                {% if item.is_bought %}✓{% else %}&nbsp;&nbsp;{% endif %}
+                            </button>
+                        </form>
+                    </td>
+                    {% endif %}
+                    <td class="item-name">{{ item.name }}</td>
+                    <td class="hide-sm"><span class="badge">{{ item.get_category_display }}</span></td>
+                    <td class="num">{{ item.quantity|floatformat:"-2" }} {{ item.unit }}</td>
+                    <td class="num">₱{{ item.estimated_price|floatformat:2 }}</td>
+                    <td class="num"><strong>₱{{ item.subtotal|floatformat:2 }}</strong></td>
+                    {% if can_edit %}
+                    <td class="num">
+                        <a class="btn btn-ghost btn-sm" href="{% url 'shopping:item_edit' l.pk item.pk %}">Edit</a>
+                        <a class="btn btn-ghost btn-sm" href="{% url 'shopping:item_delete' l.pk item.pk %}">Remove</a>
+                    </td>
+                    {% endif %}
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+        <div class="empty">
+            <div class="icon" aria-hidden="true">📝</div>
+            <p>No items yet.{% if can_edit %} Add your first one below.{% endif %}</p>
+        </div>
+    {% endif %}
+</div>
+
+{% if can_edit %}
+<div class="card" id="add-item">
+    <h2>Add an item</h2>
+    <form method="post" action="{% url 'shopping:item_add' l.pk %}#add-item" novalidate>
+        {% csrf_token %}
+        {% if item_form.non_field_errors %}<div class="form-errors">{{ item_form.non_field_errors|join:" " }}</div>{% endif %}
+        <div class="form-row">
+            {% for field in item_form %}
+            <div class="field{% if field.errors %} has-error{% endif %}">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}<ul class="errorlist">{% for e in field.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+            </div>
+            {% endfor %}
+        </div>
+        <button type="submit" class="btn">Add item</button>
+    </form>
+</div>
+{% endif %}
+{% endwith %}
+{% endblock %}

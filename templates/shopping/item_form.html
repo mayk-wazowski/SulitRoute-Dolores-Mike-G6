@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Edit item - SulitRoute{% endblock %}
+
+{% block content %}
+<div class="narrow" style="max-width: 560px">
+    <div class="page-head">
+        <div>
+            <h1>Edit item</h1>
+            <p class="muted">On list “{{ item.shopping_list.name }}”.</p>
+        </div>
+    </div>
+    <div class="card">
+        <form method="post" novalidate>
+            {% csrf_token %}
+            {% include "partials/form_fields.html" %}
+            <div class="actions">
+                <button type="submit" class="btn">Save item</button>
+                <a class="btn btn-ghost" href="{{ item.shopping_list.get_absolute_url }}">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

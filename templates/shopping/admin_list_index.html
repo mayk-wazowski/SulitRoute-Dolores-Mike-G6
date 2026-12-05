@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}All Shopping Lists - SulitRoute{% endblock %}
+
+{% block content %}
+<div class="page-head">
+    <div>
+        <h1>All shopping lists</h1>
+        <p class="muted">Read-only view of every shopper's lists.</p>
+    </div>
+</div>
+
+<div class="card">
+    {% if lists %}
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">List</th>
+                    <th scope="col">Shopper</th>
+                    <th scope="col" class="num">Items</th>
+                    <th scope="col" class="num">Budget</th>
+                    <th scope="col" class="num">Estimated</th>
+                    <th scope="col">Status</th>
+                    <th scope="col" class="hide-sm">Updated</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for l in lists %}
+                <tr>
+                    <td><a href="{{ l.get_absolute_url }}">{{ l.name }}</a></td>
+                    <td>{{ l.owner.username }}</td>
+                    <td class="num">{{ l.item_count }}</td>
+                    <td class="num">₱{{ l.budget|floatformat:2 }}</td>
+                    <td class="num">₱{{ l.estimated_total|floatformat:2 }}</td>
+                    <td>
+                        {% if l.budget_status == 'over' %}<span class="badge badge-red">Over</span>
+                        {% elif l.budget_status == 'warn' %}<span class="badge badge-amber">Near limit</span>
+                        {% else %}<span class="badge badge-green">OK</span>{% endif %}
+                    </td>
+                    <td class="hide-sm small muted">{{ l.updated_at|date:"M j, Y" }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+        <div class="empty"><p>No shopper has created a list yet.</p></div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}My Shopping Lists - SulitRoute{% endblock %}
+
+{% block content %}
+<div class="page-head">
+    <div>
+        <h1>My shopping lists</h1>
+        <p class="muted">Each list has its own budget. Add items and watch your total.</p>
+    </div>
+    <a class="btn" href="{% url 'shopping:list_create' %}">+ New list</a>
+</div>
+
+{% if lists %}
+    {% include "shopping/_list_cards.html" %}
+{% else %}
+    <div class="card empty">
+        <div class="icon" aria-hidden="true">🧺</div>
+        <p>You have no shopping lists yet.</p>
+        <a class="btn" href="{% url 'shopping:list_create' %}">Create your first list</a>
+    </div>
+{% endif %}
+{% endblock %}

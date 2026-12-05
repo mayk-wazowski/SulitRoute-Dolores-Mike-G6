@@ -1,0 +1,14 @@
+{# Budget meter for one list. Expects: l (ShoppingList) #}
+<div class="meter {% if l.budget_status == 'over' %}over{% elif l.budget_status == 'warn' %}warn{% endif %}"
+     role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ l.budget_used_percent }}"
+     aria-label="Budget used">
+    <span style="width: {{ l.budget_used_percent }}%"></span>
+</div>
+<div class="small muted">
+    ₱{{ l.estimated_total|floatformat:2 }} of ₱{{ l.budget|floatformat:2 }}
+    {% if l.is_over_budget %}
+        · <strong style="color: var(--red-700)">₱{{ l.over_by|floatformat:2 }} over budget</strong>
+    {% else %}
+        · ₱{{ l.remaining|floatformat:2 }} left
+    {% endif %}
+</div>

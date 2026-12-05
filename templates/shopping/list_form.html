@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}{% if is_new %}New list{% else %}Edit list{% endif %} - SulitRoute{% endblock %}
+
+{% block content %}
+<div class="narrow" style="max-width: 560px">
+    <div class="page-head">
+        <div>
+            <h1>{% if is_new %}New shopping list{% else %}Edit list{% endif %}</h1>
+            <p class="muted">Set a name and how much you plan to spend.</p>
+        </div>
+    </div>
+    <div class="card">
+        <form method="post" novalidate>
+            {% csrf_token %}
+            {% include "partials/form_fields.html" %}
+            <div class="actions">
+                <button type="submit" class="btn">{% if is_new %}Create list{% else %}Save changes{% endif %}</button>
+                <a class="btn btn-ghost" href="{% if shopping_list %}{{ shopping_list.get_absolute_url }}{% else %}{% url 'shopping:list_index' %}{% endif %}">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
