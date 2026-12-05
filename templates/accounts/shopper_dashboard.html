@@ -8,13 +8,35 @@
     <span class="deco deco-2" aria-hidden="true"></span>
     <h1>Hi, {{ user.first_name|default:user.username }}</h1>
     <p>Plan your next grocery trip and stay within budget.</p>
-    {% block hero_action %}{% endblock %}
+    <a class="btn btn-on-navy" href="{% url 'shopping:list_create' %}"><svg class="icon"><use href="#i-plus"/></svg> New shopping list</a>
 </section>
 
-{% block shopper_widgets %}
-<div class="card empty">
-    {% include "partials/basket.svg.html" %}
-    <p>Your shopping lists will show up here.</p>
+<div class="grid grid-3">
+    <div class="card">
+        <div class="stat-label">Shopping lists</div>
+        <div class="stat-value">{{ list_count }}</div>
+    </div>
+    <div class="card">
+        <div class="stat-label">Total budget planned</div>
+        <div class="stat-value">₱{{ total_budget|floatformat:2 }}</div>
+    </div>
+    <div class="card">
+        <div class="stat-label">Lists over budget</div>
+        <div class="stat-value"{% if over_budget_count %} style="color: var(--error)"{% endif %}>{{ over_budget_count }}</div>
+    </div>
 </div>
-{% endblock %}
+
+<div class="section-head">
+    <h2>Recent lists</h2>
+    {% if list_count > 3 %}<a href="{% url 'shopping:list_index' %}">See all {{ list_count }} lists</a>{% endif %}
+</div>
+{% if lists %}
+    {% include "shopping/_list_cards.html" %}
+{% else %}
+    <div class="card empty">
+        {% include "partials/basket.svg.html" %}
+        <p>You have no shopping lists yet. Start one and set a budget.</p>
+        <a class="btn" href="{% url 'shopping:list_create' %}">Create your first list</a>
+    </div>
+{% endif %}
 {% endblock %}
