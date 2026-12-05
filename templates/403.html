@@ -3,9 +3,11 @@
 {% block title %}Access denied - SulitRoute{% endblock %}
 
 {% block content %}
+<div class="narrow">
 <div class="card">
-    <h2>Access denied (403)</h2>
+    <h1>Access denied (403)</h1>
     <p>Your account does not have permission to open this page.</p>
     <p><a href="{% url 'accounts:dashboard' %}" class="btn">Back to dashboard</a></p>
+</div>
 </div>
 {% endblock %}
