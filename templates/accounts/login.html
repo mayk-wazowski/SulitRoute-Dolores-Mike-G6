@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Log in - Sulit Route{% endblock %}
+
+{% block body %}
+<main class="auth-wrap">
+    <span class="deco deco-1" aria-hidden="true"></span>
+    <span class="deco deco-2" aria-hidden="true"></span>
+    <span class="deco deco-3" aria-hidden="true"></span>
+    <div class="narrow">
+        <div class="auth-head">
+            {% include "partials/basket.svg.html" %}
+            <h1>Welcome back</h1>
+            <p>Log in to plan your list and stay within budget.</p>
+        </div>
+        {% include "partials/messages.html" %}
+        <div class="card">
+            <form method="post" novalidate>
+                {% csrf_token %}
+                {% include "partials/form_fields.html" %}
+                <input type="hidden" name="next" value="{{ next }}">
+                <button type="submit" class="btn btn-block">Log in</button>
+            </form>
+        </div>
+        <p class="muted small center">New to Sulit Route? <a href="{% url 'accounts:register' %}">Create an account</a></p>
+    </div>
+</main>
+{% endblock %}

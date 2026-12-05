@@ -1,0 +1,15 @@
+{# Feature links added to the top navbar (variant="top") and phone tab bar (variant="tab"). #}
+{% if user.profile.role == 'admin' %}
+    {% url 'shopping:admin_list_index' as lists_url %}{% firstof "All lists" as lists_label %}
+{% else %}
+    {% url 'shopping:list_index' as lists_url %}{% firstof "My lists" as lists_label %}
+{% endif %}
+{% if variant == "tab" %}
+    <a href="{{ lists_url }}"{% if request.resolver_match.app_name == 'shopping' %} class="active" aria-current="page"{% endif %}>
+        <svg class="icon"><use href="#i-list"/></svg> Lists
+    </a>
+{% else %}
+    <a class="nav-link desktop-only{% if request.resolver_match.app_name == 'shopping' %} active{% endif %}" href="{{ lists_url }}">
+        <svg class="icon"><use href="#i-list"/></svg> {{ lists_label }}
+    </a>
+{% endif %}

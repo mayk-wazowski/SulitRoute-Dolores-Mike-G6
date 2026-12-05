@@ -1,0 +1,3 @@
+{% if l.budget_status == 'over' %}<span class="pill pill-over">Over budget</span>
+{% elif l.budget_status == 'warn' %}<span class="pill pill-warn">Near limit</span>
+{% else %}<span class="pill pill-ok">On budget</span>{% endif %}

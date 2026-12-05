@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Profile - SulitRoute{% endblock %}
+
+{% block content %}
+<div class="page-head">
+    <div>
+        <h1>Edit profile</h1>
+        <p class="muted">Update your name, email, contact number, or photo.</p>
+    </div>
+</div>
+
+<form method="post" enctype="multipart/form-data" novalidate>
+    {% csrf_token %}
+    <div class="grid grid-2">
+        <div class="card">
+            <h2>Account</h2>
+            {% include "partials/form_fields.html" with form=user_form %}
+        </div>
+        <div class="card">
+            <h2>Profile</h2>
+            {% include "partials/form_fields.html" with form=profile_form %}
+        </div>
+    </div>
+    <div class="actions">
+        <button type="submit" class="btn">Save changes</button>
+        <a href="{% url 'accounts:profile' %}" class="btn btn-secondary">Cancel</a>
+    </div>
+</form>
+{% endblock %}

@@ -1,0 +1,16 @@
+{# Grid of list cards. Expects: lists #}
+<div class="grid grid-3">
+    {% for l in lists %}
+        <a class="card card-link" href="{{ l.get_absolute_url }}">
+            <div class="actions" style="justify-content: space-between; flex-wrap: nowrap">
+                <h3 style="margin:0">{{ l.name }}</h3>
+                {% include "shopping/_status_pill.html" %}
+            </div>
+            <p class="small muted" style="margin: 4px 0 0">
+                {{ l.items.all|length }} item{{ l.items.all|length|pluralize }} · ₱{{ l.estimated_total|floatformat:2 }} of ₱{{ l.budget|floatformat:2 }}
+                {% if l.shopping_date %} · {{ l.shopping_date|date:"M j" }}{% endif %}
+            </p>
+            {% include "shopping/_budget.html" %}
+        </a>
+    {% endfor %}
+</div>
