@@ -162,7 +162,7 @@ class DeleteTests(ShoppingListTestCase):
     def test_get_shows_confirmation_and_does_not_delete(self):
         self.login(self.alice)
         response = self.client.get(reverse('shopping:list_delete', args=[self.alice_list.pk]))
-        self.assertContains(response, 'Are you sure?')
+        self.assertContains(response, 'Yes, delete')
         self.assertTrue(ShoppingList.objects.filter(pk=self.alice_list.pk).exists())
 
     def test_post_deletes_list_and_its_items(self):
