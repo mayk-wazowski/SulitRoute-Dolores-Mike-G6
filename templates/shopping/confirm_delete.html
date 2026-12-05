@@ -1,17 +1,17 @@
 {% extends "base.html" %}
 
-{% block title %}Confirm delete - SulitRoute{% endblock %}
+{% block title %}Confirm delete - Sulit Route{% endblock %}
 
 {% block content %}
 <div class="narrow">
     <div class="card">
-        <h1>Are you sure?</h1>
-        <p>This will permanently delete {{ object_label }}. This cannot be undone.</p>
+        <h1>Delete this?</h1>
+        <p>This will permanently delete {{ object_label }}. You can't undo this.</p>
         <form method="post">
             {% csrf_token %}
             <div class="actions">
-                <button type="submit" class="btn btn-danger">Yes, delete</button>
-                <a class="btn btn-ghost" href="{{ cancel_url }}">Cancel</a>
+                <button type="submit" class="btn btn-danger"><svg class="icon"><use href="#i-trash"/></svg> Yes, delete</button>
+                <a class="btn btn-secondary" href="{{ cancel_url }}">Cancel</a>
             </div>
         </form>
     </div>

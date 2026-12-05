@@ -34,9 +34,7 @@
                     <td class="num">₱{{ l.budget|floatformat:2 }}</td>
                     <td class="num">₱{{ l.estimated_total|floatformat:2 }}</td>
                     <td>
-                        {% if l.budget_status == 'over' %}<span class="badge badge-red">Over</span>
-                        {% elif l.budget_status == 'warn' %}<span class="badge badge-amber">Near limit</span>
-                        {% else %}<span class="badge badge-green">OK</span>{% endif %}
+                        {% include "shopping/_status_pill.html" %}
                     </td>
                     <td class="hide-sm small muted">{{ l.updated_at|date:"M j, Y" }}</td>
                 </tr>

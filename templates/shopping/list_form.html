@@ -1,13 +1,23 @@
 {% extends "base.html" %}
 
-{% block title %}{% if is_new %}New list{% else %}Edit list{% endif %} - SulitRoute{% endblock %}
+{% block title %}{% if is_new %}New list{% else %}Edit list{% endif %} - Sulit Route<script>
+document.querySelectorAll('[data-fill]').forEach(function (b) {
+    b.addEventListener('click', function () {
+        var input = document.getElementById('id_budget');
+        input.value = b.getAttribute('data-fill');
+        input.focus();
+    });
+});
+</script>
+{% endblock %}
 
 {% block content %}
 <div class="narrow" style="max-width: 560px">
-    <div class="page-head">
+    <a class="btn btn-ghost btn-sm" href="{% if shopping_list %}{{ shopping_list.get_absolute_url }}{% else %}{% url 'shopping:list_index' %}{% endif %}"><svg class="icon"><use href="#i-back"/></svg> Back</a>
+    <div class="page-head" style="margin-top: 8px">
         <div>
             <h1>{% if is_new %}New shopping list{% else %}Edit list{% endif %}</h1>
-            <p class="muted">Set a name and how much you plan to spend.</p>
+            <p class="muted">Name the trip and set how much you plan to spend. We'll warn you when your items go over.</p>
         </div>
     </div>
     <div class="card">
@@ -16,9 +26,18 @@
             {% include "partials/form_fields.html" %}
             <div class="actions">
                 <button type="submit" class="btn">{% if is_new %}Create list{% else %}Save changes{% endif %}</button>
-                <a class="btn btn-ghost" href="{% if shopping_list %}{{ shopping_list.get_absolute_url }}{% else %}{% url 'shopping:list_index' %}{% endif %}">Cancel</a>
+                <a class="btn btn-secondary" href="{% if shopping_list %}{{ shopping_list.get_absolute_url }}{% else %}{% url 'shopping:list_index' %}{% endif %}">Cancel</a>
             </div>
         </form>
     </div>
 </div>
+<script>
+document.querySelectorAll('[data-fill]').forEach(function (b) {
+    b.addEventListener('click', function () {
+        var input = document.getElementById('id_budget');
+        input.value = b.getAttribute('data-fill');
+        input.focus();
+    });
+});
+</script>
 {% endblock %}
