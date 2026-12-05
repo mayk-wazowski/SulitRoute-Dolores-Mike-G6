@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block title %}Bad request - SulitRoute{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Bad request (400)</h2>
+    <p>Something about that request was not valid. Please go back and try again.</p>
+    <p><a href="{% url 'accounts:dashboard' %}" class="btn">Back to dashboard</a></p>
+</div>
+{% endblock %}
