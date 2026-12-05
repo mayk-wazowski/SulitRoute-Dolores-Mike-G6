@@ -1,8 +1,10 @@
 from decimal import Decimal
 
 from django.conf import settings
-from django.core.validators import MinValueValidator
+from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
+from django.db.models import Q
+from django.db.models.functions import Lower
 from django.urls import reverse
 
 
@@ -14,7 +16,7 @@ class ShoppingList(models.Model):
     )
     name = models.CharField(max_length=100)
     budget = models.DecimalField(
-        max_digits=10, decimal_places=2, validators=[MinValueValidator(Decimal('1.00'))]
+        max_digits=10, decimal_places=2, validators=[MinValueValidator(Decimal('1.00')), MaxValueValidator(Decimal('1000000.00'))],
     )
     shopping_date = models.DateField(null=True, blank=True)
     notes = models.TextField(blank=True)
@@ -23,6 +25,15 @@ class ShoppingList(models.Model):
 
     class Meta:
         ordering = ['-updated_at']
+        constraints = [
+            models.UniqueConstraint(
+                Lower('name'), 'owner', name='unique_list_name_per_owner',
+                violation_error_message='You already have a list with this name.',
+            ),
+            models.CheckConstraint(
+                condition=Q(budget__gte=Decimal('1.00')), name='list_budget_at_least_one_peso',
+            ),
+        ]
 
     def __str__(self):
         return f'{self.name} ({self.owner.username})'
@@ -97,18 +108,24 @@ class ShoppingItem(models.Model):
     category = models.CharField(max_length=20, choices=CATEGORY_CHOICES, default='other')
     quantity = models.DecimalField(
         max_digits=8, decimal_places=2, default=Decimal('1'),
-        validators=[MinValueValidator(Decimal('0.01'))],
+        validators=[MinValueValidator(Decimal('0.01')), MaxValueValidator(Decimal('9999.00'))],
     )
     unit = models.CharField(max_length=10, choices=UNIT_CHOICES, default='pc')
     estimated_price = models.DecimalField(
         'estimated price per unit', max_digits=10, decimal_places=2,
-        validators=[MinValueValidator(Decimal('0.00'))],
+        validators=[MinValueValidator(Decimal('0.00')), MaxValueValidator(Decimal('1000000.00'))],
     )
     is_bought = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
         ordering = ['is_bought', 'category', 'name']
+        constraints = [
+            models.CheckConstraint(condition=Q(quantity__gt=0), name='item_quantity_positive'),
+            models.CheckConstraint(
+                condition=Q(estimated_price__gte=0), name='item_price_not_negative',
+            ),
+        ]
 
     def __str__(self):
         return f'{self.name} x {self.quantity} {self.unit}'

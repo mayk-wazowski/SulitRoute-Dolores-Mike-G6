@@ -4,6 +4,9 @@ from django.contrib.auth.models import User
 
 from .models import Profile
 
+MAX_PHOTO_BYTES = 2 * 1024 * 1024
+ALLOWED_PHOTO_TYPES = {'image/jpeg', 'image/png', 'image/webp'}
+
 
 class RegisterForm(UserCreationForm):
     email = forms.EmailField(required=True)
@@ -46,3 +49,12 @@ class ProfileUpdateForm(forms.ModelForm):
         if number and not number.replace('+', '').replace('-', '').replace(' ', '').isdigit():
             raise forms.ValidationError('Enter a valid contact number.')
         return number
+
+    def clean_photo(self):
+        photo = self.cleaned_data.get('photo')
+        if photo and hasattr(photo, 'content_type'):
+            if photo.size > MAX_PHOTO_BYTES:
+                raise forms.ValidationError('Photo must be 2 MB or smaller.')
+            if photo.content_type not in ALLOWED_PHOTO_TYPES:
+                raise forms.ValidationError('Upload a JPG, PNG or WEBP image.')
+        return photo

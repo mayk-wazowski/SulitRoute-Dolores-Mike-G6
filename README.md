@@ -36,13 +36,20 @@ Built with full-stack Django (templates) and PostgreSQL on Supabase.
    source venv/bin/activate        # Windows: venv\Scripts\activate
    pip install -r requirements.txt
    ```
-2. Create a `.env` file in the project root with your Supabase database details (never commit this file):
+2. Copy `.env.example` to `.env` and fill in your own values (never commit this file). `SECRET_KEY` is required; use `DEBUG=True` only on your own computer.
    ```
+   SECRET_KEY=paste-a-new-random-key-here
+   DEBUG=True
+   ALLOWED_HOSTS=localhost,127.0.0.1
    DB_NAME=postgres
    DB_USER=postgres.your-project-ref
    DB_PASSWORD=your-password
    DB_HOST=aws-0-ap-southeast-1.pooler.supabase.com
    DB_PORT=5432
+   ```
+   Generate a new secret key with:
+   ```bash
+   python -c "from django.core.management.utils import get_random_secret_key as k; print(k())"
    ```
 3. Apply migrations and create an admin account.
    ```bash
@@ -54,6 +61,28 @@ Built with full-stack Django (templates) and PostgreSQL on Supabase.
    ```bash
    python manage.py runserver
    ```
+
+## Running the tests
+
+```bash
+python manage.py test
+```
+
+Django creates a temporary test database on the same PostgreSQL server and drops it afterwards, so the database user in `.env` needs permission to create databases. Run one app with `python manage.py test shopping` or `python manage.py test accounts`.
+
+The suite covers:
+- valid and invalid input for lists and items (budget, quantity, price, duplicate names, past dates)
+- login required on every core page
+- blocked access to another user's lists and items (404)
+- role checks: shoppers can't open admin pages; admins can view but not change shopper lists
+- POST-only deletes behind a confirm page, and the custom 404 and 403 pages
+
+## Security and hardening (PD3)
+- `SECRET_KEY`, `DEBUG`, `ALLOWED_HOSTS` and database credentials come from `.env`.
+- With `DEBUG=False`, custom pages in `templates/400.html`, `403.html`, `404.html` and `500.html` replace Django's debug pages.
+- Roles and ownership are checked in the views, not only in templates. Missing or foreign records return 404 through `get_object_or_404`.
+- Delete, update and check-off actions accept POST with a CSRF token only.
+- Database constraints back up form validation, and multi-step saves run inside `transaction.atomic()`.
 
 ## Main pages
 | URL | Who | What |
