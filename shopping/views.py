@@ -1,5 +1,6 @@
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
+from django.db import transaction
 from django.db.models import Count
 from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
@@ -58,7 +59,7 @@ def list_detail(request, pk):
     return render(request, 'shopping/list_detail.html', {
         'shopping_list': shopping_list,
         'items': shopping_list.items.all(),
-        'item_form': ShoppingItemForm() if is_owner else None,
+        'item_form': ShoppingItemForm(shopping_list=shopping_list) if is_owner else None,
         'can_edit': is_owner,
     })
 
@@ -83,7 +84,8 @@ def list_delete(request, pk):
     shopping_list = _own_list(request, pk)
     if request.method == 'POST':
         name = shopping_list.name
-        shopping_list.delete()
+        with transaction.atomic():
+            shopping_list.delete()
         messages.success(request, f'"{name}" was deleted.')
         return redirect('shopping:list_index')
     return render(request, 'shopping/confirm_delete.html', {
@@ -96,12 +98,13 @@ def list_delete(request, pk):
 @require_POST
 def item_add(request, pk):
     shopping_list = _own_list(request, pk)
-    form = ShoppingItemForm(request.POST)
+    form = ShoppingItemForm(request.POST, shopping_list=shopping_list)
     if form.is_valid():
         item = form.save(commit=False)
         item.shopping_list = shopping_list
-        item.save()
-        shopping_list.save(update_fields=['updated_at'])
+        with transaction.atomic():
+            item.save()
+            shopping_list.save(update_fields=['updated_at'])
         messages.success(request, f'Added {item.name}.')
         if shopping_list.is_over_budget:
             messages.warning(request, 'Heads up: this list is now over your budget.')
@@ -121,8 +124,9 @@ def item_edit(request, pk, item_pk):
     form = ShoppingItemForm(request.POST or None, instance=item)
     if request.method == 'POST':
         if form.is_valid():
-            form.save()
-            item.shopping_list.save(update_fields=['updated_at'])
+            with transaction.atomic():
+                form.save()
+                item.shopping_list.save(update_fields=['updated_at'])
             messages.success(request, f'Updated {item.name}.')
             return redirect(item.shopping_list)
         messages.error(request, 'Please fix the errors below.')
@@ -134,8 +138,9 @@ def item_delete(request, pk, item_pk):
     item = _own_item(request, pk, item_pk)
     shopping_list = item.shopping_list
     if request.method == 'POST':
-        item.delete()
-        shopping_list.save(update_fields=['updated_at'])
+        with transaction.atomic():
+            item.delete()
+            shopping_list.save(update_fields=['updated_at'])
         messages.success(request, f'Removed {item.name}.')
         return redirect(shopping_list)
     return render(request, 'shopping/confirm_delete.html', {
