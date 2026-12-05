@@ -3,8 +3,11 @@ from functools import wraps
 from django.contrib import messages
 from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
+from django.contrib.auth.models import User
+from django.db.models import Count
 from django.core.exceptions import PermissionDenied
 from django.shortcuts import redirect, render
+from django.utils import timezone
 
 from .forms import ProfileUpdateForm, RegisterForm, UserUpdateForm
 from .models import Profile
@@ -55,12 +58,41 @@ def dashboard(request):
 
 @role_required('shopper')
 def shopper_dashboard(request):
-    return render(request, 'accounts/shopper_dashboard.html')
+    from shopping.models import ShoppingList
+
+    lists = list(ShoppingList.objects.filter(owner=request.user).prefetch_related('items'))
+    # Next trip: the soonest list dated today or later, else the most recently edited one.
+    today = timezone.localdate()
+    upcoming = sorted(
+        (l for l in lists if l.shopping_date and l.shopping_date >= today),
+        key=lambda l: l.shopping_date,
+    )
+    next_trip = upcoming[0] if upcoming else (lists[0] if lists else None)
+    return render(request, 'accounts/shopper_dashboard.html', {
+        'next_trip': next_trip,
+        'lists': [l for l in lists if l != next_trip][:3],
+        'list_count': len(lists),
+        'total_budget': sum((l.budget for l in lists), 0),
+        'over_budget_count': sum(1 for l in lists if l.is_over_budget),
+    })
 
 
 @role_required('admin')
 def admin_dashboard(request):
-    return render(request, 'accounts/admin_dashboard.html')
+    from shopping.models import ShoppingItem, ShoppingList
+
+    recent = (
+        ShoppingList.objects.select_related('owner')
+        .prefetch_related('items')
+        .annotate(item_count=Count('items'))[:5]
+    )
+    return render(request, 'accounts/admin_dashboard.html', {
+        'shopper_count': Profile.objects.filter(role='shopper').count(),
+        'user_count': User.objects.count(),
+        'list_count': ShoppingList.objects.count(),
+        'item_count': ShoppingItem.objects.count(),
+        'recent_lists': recent,
+    })
 
 
 @login_required

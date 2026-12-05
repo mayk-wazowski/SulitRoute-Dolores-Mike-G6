@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+{% load shopping_ui %}
+
+{% block title %}{{ shopping_list.name }} - Sulit Route{% endblock %}
+
+{% block content %}
+{% with l=shopping_list %}
+<a class="btn btn-ghost btn-sm" href="{% if can_edit %}{% url 'shopping:list_index' %}{% else %}{% url 'shopping:admin_list_index' %}{% endif %}"><svg class="icon"><use href="#i-back"/></svg> All lists</a>
+
+<div class="page-head" style="margin-top: 8px">
+    <div>
+        <h1>{{ l.name }}</h1>
+        <p class="muted">
+            {% if not can_edit %}Owned by {{ l.owner.username }} · {% endif %}
+            {% if l.shopping_date %}Shopping on {{ l.shopping_date|date:"D, M j, Y" }}{% else %}No date set{% endif %}
+        </p>
+    </div>
+    {% if can_edit %}
+    <div class="actions">
+        <a class="btn btn-secondary" href="{% url 'shopping:list_edit' l.pk %}"><svg class="icon"><use href="#i-edit"/></svg> Edit list</a>
+        <a class="btn btn-ghost" href="{% url 'shopping:list_delete' l.pk %}"><svg class="icon"><use href="#i-trash"/></svg> Delete</a>
+    </div>
+    {% endif %}
+</div>
+
+<section class="card" aria-label="Budget">
+    <div class="summary">
+        <div class="big">
+            <div class="stat-label">{% if l.is_over_budget %}Over budget by{% else %}Left to spend{% endif %}</div>
+            <div class="stat-value" style="color: {% if l.is_over_budget %}var(--error){% else %}var(--progress-text){% endif %}">
+                ₱{% if l.is_over_budget %}{{ l.over_by|floatformat:2 }}{% else %}{{ l.remaining|floatformat:2 }}{% endif %}
+            </div>
+        </div>
+        <div><div class="stat-label">Estimated total</div><div class="stat-value">₱{{ l.estimated_total|floatformat:2 }}</div></div>
+        <div><div class="stat-label">Budget</div><div class="stat-value">₱{{ l.budget|floatformat:2 }}</div></div>
+        <div style="align-self: center; justify-self: start">{% include "shopping/_status_pill.html" %}</div>
+    </div>
+    {% include "shopping/_budget.html" %}
+    {% if l.notes %}<p class="small muted" style="margin: 12px 0 0">{{ l.notes|linebreaksbr }}</p>{% endif %}
+</section>
+
+<section class="card" aria-labelledby="items-head">
+    <div class="actions" style="justify-content: space-between">
+        <h2 id="items-head" style="margin:0">Items</h2>
+        {% if items %}
+            <span class="cart-progress">{{ items|bought_count }} of {{ items|length }} in cart · ₱{{ items|to_buy_total|floatformat:2 }} still to buy</span>
+        {% endif %}
+    </div>
+    {% if items %}
+        {% regroup items|dictsort:"category" by get_category_display as aisles %}
+        {% for aisle in aisles %}
+            <h3 class="aisle"><span class="tint {{ aisle.list.0.category|category_tint }}">{{ aisle.grouper }}</span></h3>
+            <ul class="items">
+            {% for item in aisle.list %}
+                <li class="item{% if item.is_bought %} done{% endif %}">
+                    {% if can_edit %}
+                    <form class="inline" method="post" action="{% url 'shopping:item_toggle' l.pk item.pk %}">
+                        {% csrf_token %}
+                        <button type="submit" class="check{% if item.is_bought %} on{% endif %}"
+                                aria-pressed="{% if item.is_bought %}true{% else %}false{% endif %}"
+                                aria-label="{{ item.name }} in cart">
+                            <svg class="icon"><use href="#i-check"/></svg>
+                        </button>
+                    </form>
+                    {% else %}
+                    <span class="check{% if item.is_bought %} on{% endif %}" aria-label="{% if item.is_bought %}Bought{% else %}Not bought{% endif %}" role="img"><svg class="icon"><use href="#i-check"/></svg></span>
+                    {% endif %}
+                    <div class="item-main">
+                        <div class="item-name">{{ item.name }}</div>
+                        <div class="item-meta">{{ item.quantity|floatformat:"-2" }} {{ item.unit }} × ₱{{ item.estimated_price|floatformat:2 }}{% if item.is_bought %} · In cart{% endif %}</div>
+                    </div>
+                    <div class="item-end">
+                        <div class="item-sub">₱{{ item.subtotal|floatformat:2 }}</div>
+                        {% if can_edit %}
+                        <div class="item-tools">
+                            <a class="btn btn-ghost btn-sm" href="{% url 'shopping:item_edit' l.pk item.pk %}" aria-label="Edit {{ item.name }}"><svg class="icon"><use href="#i-edit"/></svg></a>
+                            <a class="btn btn-ghost btn-sm" href="{% url 'shopping:item_delete' l.pk item.pk %}" aria-label="Remove {{ item.name }}"><svg class="icon"><use href="#i-trash"/></svg></a>
+                        </div>
+                        {% endif %}
+                    </div>
+                </li>
+            {% endfor %}
+            </ul>
+        {% endfor %}
+    {% else %}
+        <div class="empty">
+            {% include "partials/basket.svg.html" %}
+            <p>Nothing on this list yet.{% if can_edit %} Add what you need below and we'll total it against your budget.{% endif %}</p>
+        </div>
+    {% endif %}
+</section>
+
+{% if can_edit %}
+<div class="card" id="add-item">
+    <h2>Add an item</h2>
+    <form method="post" action="{% url 'shopping:item_add' l.pk %}#add-item" novalidate>
+        {% csrf_token %}
+        {% if item_form.non_field_errors %}<div class="form-errors">{{ item_form.non_field_errors|join:" " }}</div>{% endif %}
+        <div class="form-row">
+            {% for field in item_form %}
+            <div class="field{% if field.errors %} has-error{% endif %}">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}<ul class="errorlist">{% for e in field.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+            </div>
+            {% endfor %}
+        </div>
+        <p class="live-total" id="live-total" aria-live="polite"></p>
+        <button type="submit" class="btn"><svg class="icon"><use href="#i-plus"/></svg> Add item</button>
+    </form>
+</div>
+<a class="btn sticky-action" href="#add-item"><svg class="icon"><use href="#i-plus"/></svg> Add item</a>
+<script>
+(function () {
+    var qty = document.getElementById('id_quantity');
+    var price = document.getElementById('id_estimated_price');
+    var out = document.getElementById('live-total');
+    var remaining = {{ l.remaining|stringformat:".2f" }};
+    function peso(n) { return '₱' + n.toLocaleString('en-PH', {minimumFractionDigits: 2, maximumFractionDigits: 2}); }
+    function update() {
+        var q = parseFloat(qty.value), p = parseFloat(price.value);
+        if (!(q > 0) || !(p >= 0)) { out.textContent = ''; return; }
+        var sub = q * p, left = remaining - sub;
+        out.innerHTML = 'This adds <strong>' + peso(sub) + '</strong>. ' +
+            (left >= 0 ? peso(left) + ' would be left in your budget.' : 'You would go ' + peso(-left) + ' over budget.');
+    }
+    qty.addEventListener('input', update);
+    price.addEventListener('input', update);
+    document.body.classList.add('has-sticky');
+})();
+</script>
+{% endif %}
+{% endwith %}
+{% endblock %}

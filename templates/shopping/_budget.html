@@ -1,0 +1,14 @@
+{# Budget progress for one list. Expects: l (ShoppingList) #}
+{% with status=l.budget_status %}
+<div class="meter {% if status != 'ok' %}{{ status }}{% endif %}"
+     role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ l.budget_used_percent }}" aria-label="Budget used">
+    <span style="width: {{ l.budget_used_percent }}%"></span>
+</div>
+<div class="meter-text {% if status != 'ok' %}{{ status }}{% endif %}">
+    {% if l.is_over_budget %}
+        ₱{{ l.over_by|floatformat:2 }} over budget
+    {% else %}
+        {{ l.budget_used_percent }}% of budget used · ₱{{ l.remaining|floatformat:2 }} left
+    {% endif %}
+</div>
+{% endwith %}
