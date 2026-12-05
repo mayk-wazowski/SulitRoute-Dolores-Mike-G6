@@ -6,6 +6,7 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
 from django.db.models import Count
 from django.core.exceptions import PermissionDenied
+from django.db import transaction
 from django.shortcuts import redirect, render
 from django.utils import timezone
 
@@ -39,8 +40,9 @@ def register(request):
     form = RegisterForm(request.POST or None)
     if request.method == 'POST':
         if form.is_valid():
-            user = form.save()
-            Profile.objects.create(user=user, role='shopper')
+            with transaction.atomic():
+                user = form.save()
+                Profile.objects.create(user=user, role='shopper')
             login(request, user)
             messages.success(request, 'Account created. Welcome to SulitRoute!')
             return redirect('accounts:dashboard')
@@ -109,8 +111,9 @@ def profile_edit(request):
     profile_form = ProfileUpdateForm(request.POST or None, request.FILES or None, instance=prof)
     if request.method == 'POST':
         if user_form.is_valid() and profile_form.is_valid():
-            user_form.save()
-            profile_form.save()
+            with transaction.atomic():
+                user_form.save()
+                profile_form.save()
             messages.success(request, 'Your profile was updated.')
             return redirect('accounts:profile')
         messages.error(request, 'Please fix the errors below.')
