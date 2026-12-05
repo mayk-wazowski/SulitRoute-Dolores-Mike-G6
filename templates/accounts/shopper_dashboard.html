@@ -1,12 +1,20 @@
 {% extends "base.html" %}
 
-{% block title %}Shopper Dashboard - SulitRoute{% endblock %}
+{% block title %}Home - Sulit Route{% endblock %}
 
 {% block content %}
-<div class="card">
-    <h2>Welcome, {{ user.first_name|default:user.username }}!</h2>
-    <p>This is your shopper dashboard.</p>
-</div>
+<section class="card hero">
+    <span class="deco deco-1" aria-hidden="true"></span>
+    <span class="deco deco-2" aria-hidden="true"></span>
+    <h1>Hi, {{ user.first_name|default:user.username }}</h1>
+    <p>Plan your next grocery trip and stay within budget.</p>
+    {% block hero_action %}{% endblock %}
+</section>
 
-{# Shopping List widget will be added here during PD2 #}
+{% block shopper_widgets %}
+<div class="card empty">
+    {% include "partials/basket.svg.html" %}
+    <p>Your shopping lists will show up here.</p>
+</div>
+{% endblock %}
 {% endblock %}

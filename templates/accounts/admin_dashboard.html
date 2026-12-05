@@ -1,13 +1,19 @@
 {% extends "base.html" %}
 
-{% block title %}Admin Dashboard - SulitRoute{% endblock %}
+{% block title %}Admin home - Sulit Route{% endblock %}
 
 {% block content %}
-<div class="card">
-    <h2>Admin Dashboard</h2>
-    <p>Welcome, {{ user.first_name|default:user.username }}. You are logged in as an administrator.</p>
-    <p><a href="/admin/">Open Django admin site</a></p>
+<div class="page-head">
+    <div>
+        <h1>Admin dashboard</h1>
+        <p class="muted">Welcome, {{ user.first_name|default:user.username }}. You are signed in as an administrator.</p>
+    </div>
+    <a class="btn btn-secondary" href="/admin/">Open Django admin</a>
 </div>
 
-{# Grocery management widget will be added here during PD2 #}
+{% block admin_widgets %}
+<div class="card empty">
+    <p>Shopper activity will show up here.</p>
+</div>
+{% endblock %}
 {% endblock %}
