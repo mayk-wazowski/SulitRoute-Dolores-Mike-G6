@@ -1,6 +1,7 @@
 from decimal import Decimal
 
 from django import forms
+from django.utils import timezone
 
 from .models import ShoppingItem, ShoppingList
 
@@ -37,6 +38,13 @@ class ShoppingListForm(forms.ModelForm):
             raise forms.ValidationError('Budget must be at least ₱1.00.')
         return budget
 
+    def clean_shopping_date(self):
+        date = self.cleaned_data.get('shopping_date')
+        unchanged = self.instance.pk and date == self.instance.shopping_date
+        if date and not unchanged and date < timezone.localdate():
+            raise forms.ValidationError('The planned shopping date cannot be in the past.')
+        return date
+
 
 class ShoppingItemForm(forms.ModelForm):
     class Meta:
@@ -49,10 +57,20 @@ class ShoppingItemForm(forms.ModelForm):
             'estimated_price': forms.NumberInput(attrs={'step': '0.01', 'min': '0', 'placeholder': '0.00'}),
         }
 
+    def __init__(self, *args, shopping_list=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.shopping_list = shopping_list or getattr(self.instance, 'shopping_list', None)
+
     def clean_name(self):
         name = self.cleaned_data['name'].strip()
         if not name:
             raise forms.ValidationError('Item name is required.')
+        if self.shopping_list is not None and self.shopping_list.pk:
+            dupes = self.shopping_list.items.filter(name__iexact=name).exclude(pk=self.instance.pk)
+            if dupes.exists():
+                raise forms.ValidationError(
+                    'This item is already on the list. Edit its quantity instead.'
+                )
         return name
 
     def clean_quantity(self):
