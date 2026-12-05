@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+{# Standalone on purpose: the 500 page must render even if the database or context is broken. #}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Server error - SulitRoute</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; background: #EEF2F6; color: #14295C; }
+        nav { background: #14295C; padding: 12px 24px; color: #fff; font-weight: bold; font-size: 20px; }
+        .card { background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,.1); max-width: 860px; margin: 24px auto; }
+        .btn { background: #14295C; color: #fff; padding: 8px 16px; border-radius: 6px; text-decoration: none; display: inline-block; }
+    </style>
+</head>
+<body>
+    <nav>SulitRoute</nav>
+    <div class="card">
+        <h2>Something went wrong (500)</h2>
+        <p>Sorry, the server ran into a problem. Your data is safe. Please try again in a moment.</p>
+        <p><a href="/" class="btn">Back to home</a></p>
+    </div>
+</body>
+</html>
