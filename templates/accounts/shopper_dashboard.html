@@ -1,18 +1,19 @@
 {% extends "base.html" %}
 
-{% block title %}Dashboard - SulitRoute{% endblock %}
+{% block title %}Home - Sulit Route{% endblock %}
 
 {% block content %}
-<div class="page-head">
-    <div>
-        <h1>Hi, {{ user.first_name|default:user.username }}!</h1>
-        <p class="muted">Plan your next grocery trip and stay within budget.</p>
-    </div>
-</div>
+<section class="card hero">
+    <span class="deco deco-1" aria-hidden="true"></span>
+    <span class="deco deco-2" aria-hidden="true"></span>
+    <h1>Hi, {{ user.first_name|default:user.username }}</h1>
+    <p>Plan your next grocery trip and stay within budget.</p>
+    {% block hero_action %}{% endblock %}
+</section>
 
 {% block shopper_widgets %}
 <div class="card empty">
-    <div class="icon" aria-hidden="true">🧺</div>
+    {% include "partials/basket.svg.html" %}
     <p>Your shopping lists will show up here.</p>
 </div>
 {% endblock %}
