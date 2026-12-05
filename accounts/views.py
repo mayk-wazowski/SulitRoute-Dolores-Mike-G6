@@ -7,6 +7,7 @@ from django.contrib.auth.models import User
 from django.db.models import Count
 from django.core.exceptions import PermissionDenied
 from django.shortcuts import redirect, render
+from django.utils import timezone
 
 from .forms import ProfileUpdateForm, RegisterForm, UserUpdateForm
 from .models import Profile
@@ -60,8 +61,16 @@ def shopper_dashboard(request):
     from shopping.models import ShoppingList
 
     lists = list(ShoppingList.objects.filter(owner=request.user).prefetch_related('items'))
+    # Next trip: the soonest list dated today or later, else the most recently edited one.
+    today = timezone.localdate()
+    upcoming = sorted(
+        (l for l in lists if l.shopping_date and l.shopping_date >= today),
+        key=lambda l: l.shopping_date,
+    )
+    next_trip = upcoming[0] if upcoming else (lists[0] if lists else None)
     return render(request, 'accounts/shopper_dashboard.html', {
-        'lists': lists[:3],
+        'next_trip': next_trip,
+        'lists': [l for l in lists if l != next_trip][:3],
         'list_count': len(lists),
         'total_budget': sum((l.budget for l in lists), 0),
         'over_budget_count': sum(1 for l in lists if l.is_over_budget),
