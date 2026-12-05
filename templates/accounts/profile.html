@@ -3,20 +3,31 @@
 {% block title %}My Profile - SulitRoute{% endblock %}
 
 {% block content %}
+<div class="page-head">
+    <div>
+        <h1>My profile</h1>
+        <p class="muted">Your account details.</p>
+    </div>
+    <a href="{% url 'accounts:profile_edit' %}" class="btn">Edit profile</a>
+</div>
+
 <div class="card">
-    <h2>My Profile</h2>
-    {% if prof.photo %}
-        <img src="{{ prof.photo.url }}" alt="Profile photo" width="120" style="border-radius: 50%;">
-    {% else %}
-        <p><em>No photo uploaded.</em></p>
-    {% endif %}
-    <table>
-        <tr><th>Username</th><td>{{ user.username }}</td></tr>
-        <tr><th>Name</th><td>{{ user.first_name }} {{ user.last_name }}</td></tr>
-        <tr><th>Email</th><td>{{ user.email }}</td></tr>
-        <tr><th>Contact number</th><td>{{ prof.contact_number|default:"Not set" }}</td></tr>
-        <tr><th>Role</th><td>{{ prof.role|title }}</td></tr>
-    </table>
-    <p><a href="{% url 'accounts:profile_edit' %}" class="btn">Edit profile</a></p>
+    <div class="profile-head">
+        {% if prof.photo %}
+            <img class="avatar" src="{{ prof.photo.url }}" alt="Profile photo of {{ user.username }}">
+        {% else %}
+            <div class="avatar" aria-hidden="true">{{ user.first_name|default:user.username|first|upper }}</div>
+        {% endif %}
+        <div>
+            <h2>{{ user.get_full_name|default:user.username }}</h2>
+            <span class="badge {% if prof.role == 'admin' %}badge-amber{% else %}badge-green{% endif %}">{{ prof.get_role_display }}</span>
+        </div>
+    </div>
+    <dl class="details">
+        <dt>Username</dt><dd>{{ user.username }}</dd>
+        <dt>Email</dt><dd>{{ user.email|default:"Not set" }}</dd>
+        <dt>Contact number</dt><dd>{{ prof.contact_number|default:"Not set" }}</dd>
+        <dt>Member since</dt><dd>{{ user.date_joined|date:"M j, Y" }}</dd>
+    </dl>
 </div>
 {% endblock %}

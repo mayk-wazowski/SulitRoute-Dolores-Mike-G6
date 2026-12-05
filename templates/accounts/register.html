@@ -1,15 +1,20 @@
 {% extends "base.html" %}
 
-{% block title %}Register - SulitRoute{% endblock %}
+{% block title %}Sign up - SulitRoute{% endblock %}
 
 {% block content %}
-<div class="card">
-    <h2>Create an account</h2>
-    <form method="post">
-        {% csrf_token %}
-        {{ form.as_p }}
-        <button type="submit" class="btn">Register</button>
-    </form>
-    <p>Already have an account? <a href="{% url 'accounts:login' %}">Login here</a></p>
+<div class="narrow">
+    <div class="auth-hero">
+        <h1>Create your account</h1>
+        <p>Plan your grocery list, set a budget, and save on every trip.</p>
+    </div>
+    <div class="card">
+        <form method="post" novalidate>
+            {% csrf_token %}
+            {% include "partials/form_fields.html" %}
+            <button type="submit" class="btn btn-block">Sign up</button>
+        </form>
+    </div>
+    <p class="muted small" style="text-align:center">Already have an account? <a href="{% url 'accounts:login' %}">Log in</a></p>
 </div>
 {% endblock %}
