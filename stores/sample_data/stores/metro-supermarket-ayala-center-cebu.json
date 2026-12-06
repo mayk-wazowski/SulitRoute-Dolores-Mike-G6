@@ -1,0 +1,211 @@
+{
+  "sample_data": true,
+  "price_date": "2026-12-01",
+  "store": {
+    "slug": "metro-supermarket-ayala-center-cebu",
+    "chain": "Metro Supermarket",
+    "name": "Metro Supermarket - Ayala Center Cebu",
+    "address": "Ayala Center Cebu, Cebu Business Park",
+    "city": "Cebu City",
+    "latitude": 10.3181,
+    "longitude": 123.9053,
+    "opening_hours": "10:00 AM - 9:00 PM"
+  },
+  "prices": [
+    {
+      "product": "regular-milled-rice-1kg",
+      "price": "50.75",
+      "in_stock": true
+    },
+    {
+      "product": "well-milled-rice-5kg",
+      "price": "280.00",
+      "in_stock": true
+    },
+    {
+      "product": "gardenia-classic-white-bread-600g",
+      "price": "90.00",
+      "in_stock": true
+    },
+    {
+      "product": "fresh-eggs-medium",
+      "price": "110.00",
+      "in_stock": true
+    },
+    {
+      "product": "alaska-evaporada-370ml",
+      "price": "42.00",
+      "in_stock": true
+    },
+    {
+      "product": "bear-brand-powdered-milk-300g",
+      "price": "122.25",
+      "in_stock": false
+    },
+    {
+      "product": "whole-chicken",
+      "price": "223.75",
+      "in_stock": true
+    },
+    {
+      "product": "pork-kasim",
+      "price": "366.50",
+      "in_stock": true
+    },
+    {
+      "product": "pork-liempo",
+      "price": "405.75",
+      "in_stock": true
+    },
+    {
+      "product": "bangus-milkfish",
+      "price": "238.25",
+      "in_stock": true
+    },
+    {
+      "product": "galunggong-round-scad",
+      "price": "267.75",
+      "in_stock": true
+    },
+    {
+      "product": "555-sardines-in-tomato-sauce-155g",
+      "price": "24.25",
+      "in_stock": true
+    },
+    {
+      "product": "ligo-sardines-in-tomato-sauce-155g",
+      "price": "26.25",
+      "in_stock": true
+    },
+    {
+      "product": "century-tuna-flakes-in-oil-155g",
+      "price": "39.50",
+      "in_stock": true
+    },
+    {
+      "product": "argentina-corned-beef-150g",
+      "price": "46.25",
+      "in_stock": true
+    },
+    {
+      "product": "lucky-me-pancit-canton-original-60g",
+      "price": "16.75",
+      "in_stock": true
+    },
+    {
+      "product": "lucky-me-beef-instant-noodles-55g",
+      "price": "11.75",
+      "in_stock": true
+    },
+    {
+      "product": "datu-puti-soy-sauce-1l",
+      "price": "47.50",
+      "in_stock": true
+    },
+    {
+      "product": "datu-puti-vinegar-1l",
+      "price": "40.25",
+      "in_stock": true
+    },
+    {
+      "product": "ufc-banana-catsup-320g",
+      "price": "33.50",
+      "in_stock": true
+    },
+    {
+      "product": "iodized-salt-1kg",
+      "price": "28.75",
+      "in_stock": true
+    },
+    {
+      "product": "refined-sugar-1kg",
+      "price": "88.00",
+      "in_stock": true
+    },
+    {
+      "product": "baguio-pure-vegetable-oil-1l",
+      "price": "112.25",
+      "in_stock": true
+    },
+    {
+      "product": "nescafe-classic-50g",
+      "price": "78.75",
+      "in_stock": true
+    },
+    {
+      "product": "milo-powdered-drink-300g",
+      "price": "98.75",
+      "in_stock": true
+    },
+    {
+      "product": "coca-cola-1-5l",
+      "price": "79.25",
+      "in_stock": false
+    },
+    {
+      "product": "nature-s-spring-drinking-water-1l",
+      "price": "22.75",
+      "in_stock": false
+    },
+    {
+      "product": "red-onion",
+      "price": "169.25",
+      "in_stock": false
+    },
+    {
+      "product": "native-garlic",
+      "price": "147.50",
+      "in_stock": true
+    },
+    {
+      "product": "tomato",
+      "price": "104.50",
+      "in_stock": true
+    },
+    {
+      "product": "potato",
+      "price": "122.00",
+      "in_stock": true
+    },
+    {
+      "product": "cabbage",
+      "price": "94.25",
+      "in_stock": true
+    },
+    {
+      "product": "carrots",
+      "price": "128.75",
+      "in_stock": true
+    },
+    {
+      "product": "lakatan-banana",
+      "price": "118.25",
+      "in_stock": true
+    },
+    {
+      "product": "rebisco-crackers-sandwich-10s",
+      "price": "74.25",
+      "in_stock": true
+    },
+    {
+      "product": "safeguard-bar-soap-130g",
+      "price": "56.50",
+      "in_stock": true
+    },
+    {
+      "product": "colgate-toothpaste-150ml",
+      "price": "127.75",
+      "in_stock": true
+    },
+    {
+      "product": "joy-dishwashing-liquid-250ml",
+      "price": "54.00",
+      "in_stock": true
+    },
+    {
+      "product": "surf-powder-detergent-1kg",
+      "price": "106.50",
+      "in_stock": true
+    }
+  ]
+}
