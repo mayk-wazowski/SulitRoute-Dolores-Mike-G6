@@ -1,0 +1,211 @@
+{
+  "sample_data": true,
+  "price_date": "2026-12-01",
+  "store": {
+    "slug": "sm-supermarket-sm-city-cebu",
+    "chain": "SM Supermarket",
+    "name": "SM Supermarket - SM City Cebu",
+    "address": "SM City Cebu, Juan Luna Ave. cor. Cabahug St., North Reclamation Area",
+    "city": "Cebu City",
+    "latitude": 10.3117,
+    "longitude": 123.9182,
+    "opening_hours": "10:00 AM - 9:00 PM"
+  },
+  "prices": [
+    {
+      "product": "regular-milled-rice-1kg",
+      "price": "52.25",
+      "in_stock": true
+    },
+    {
+      "product": "well-milled-rice-5kg",
+      "price": "292.50",
+      "in_stock": true
+    },
+    {
+      "product": "gardenia-classic-white-bread-600g",
+      "price": "81.00",
+      "in_stock": true
+    },
+    {
+      "product": "fresh-eggs-medium",
+      "price": "100.50",
+      "in_stock": true
+    },
+    {
+      "product": "alaska-evaporada-370ml",
+      "price": "41.25",
+      "in_stock": true
+    },
+    {
+      "product": "bear-brand-powdered-milk-300g",
+      "price": "116.50",
+      "in_stock": true
+    },
+    {
+      "product": "whole-chicken",
+      "price": "208.00",
+      "in_stock": true
+    },
+    {
+      "product": "pork-kasim",
+      "price": "347.50",
+      "in_stock": true
+    },
+    {
+      "product": "pork-liempo",
+      "price": "411.00",
+      "in_stock": true
+    },
+    {
+      "product": "bangus-milkfish",
+      "price": "239.00",
+      "in_stock": true
+    },
+    {
+      "product": "galunggong-round-scad",
+      "price": "251.50",
+      "in_stock": true
+    },
+    {
+      "product": "purefoods-tender-juicy-hotdog-1kg",
+      "price": "233.25",
+      "in_stock": true
+    },
+    {
+      "product": "555-sardines-in-tomato-sauce-155g",
+      "price": "22.00",
+      "in_stock": true
+    },
+    {
+      "product": "ligo-sardines-in-tomato-sauce-155g",
+      "price": "24.50",
+      "in_stock": true
+    },
+    {
+      "product": "century-tuna-flakes-in-oil-155g",
+      "price": "39.50",
+      "in_stock": false
+    },
+    {
+      "product": "argentina-corned-beef-150g",
+      "price": "41.50",
+      "in_stock": true
+    },
+    {
+      "product": "lucky-me-pancit-canton-original-60g",
+      "price": "16.75",
+      "in_stock": true
+    },
+    {
+      "product": "lucky-me-beef-instant-noodles-55g",
+      "price": "11.25",
+      "in_stock": false
+    },
+    {
+      "product": "datu-puti-soy-sauce-1l",
+      "price": "45.50",
+      "in_stock": true
+    },
+    {
+      "product": "datu-puti-vinegar-1l",
+      "price": "38.50",
+      "in_stock": false
+    },
+    {
+      "product": "ufc-banana-catsup-320g",
+      "price": "30.75",
+      "in_stock": true
+    },
+    {
+      "product": "iodized-salt-1kg",
+      "price": "25.50",
+      "in_stock": true
+    },
+    {
+      "product": "refined-sugar-1kg",
+      "price": "88.25",
+      "in_stock": true
+    },
+    {
+      "product": "baguio-pure-vegetable-oil-1l",
+      "price": "109.00",
+      "in_stock": true
+    },
+    {
+      "product": "nescafe-classic-50g",
+      "price": "77.00",
+      "in_stock": true
+    },
+    {
+      "product": "milo-powdered-drink-300g",
+      "price": "99.75",
+      "in_stock": true
+    },
+    {
+      "product": "nature-s-spring-drinking-water-1l",
+      "price": "23.00",
+      "in_stock": true
+    },
+    {
+      "product": "red-onion",
+      "price": "161.00",
+      "in_stock": true
+    },
+    {
+      "product": "native-garlic",
+      "price": "144.00",
+      "in_stock": true
+    },
+    {
+      "product": "tomato",
+      "price": "105.75",
+      "in_stock": true
+    },
+    {
+      "product": "potato",
+      "price": "116.75",
+      "in_stock": false
+    },
+    {
+      "product": "cabbage",
+      "price": "89.50",
+      "in_stock": true
+    },
+    {
+      "product": "carrots",
+      "price": "121.00",
+      "in_stock": true
+    },
+    {
+      "product": "lakatan-banana",
+      "price": "107.75",
+      "in_stock": true
+    },
+    {
+      "product": "rebisco-crackers-sandwich-10s",
+      "price": "73.75",
+      "in_stock": true
+    },
+    {
+      "product": "safeguard-bar-soap-130g",
+      "price": "59.00",
+      "in_stock": false
+    },
+    {
+      "product": "colgate-toothpaste-150ml",
+      "price": "119.25",
+      "in_stock": true
+    },
+    {
+      "product": "joy-dishwashing-liquid-250ml",
+      "price": "51.75",
+      "in_stock": true
+    },
+    {
+      "product": "surf-powder-detergent-1kg",
+      "price": "96.75",
+      "in_stock": true
+    }
+  ]
+}
