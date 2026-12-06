@@ -1,0 +1,201 @@
+{
+  "sample_data": true,
+  "price_date": "2026-12-01",
+  "store": {
+    "slug": "gaisano-country-mall-supermarket",
+    "chain": "Gaisano",
+    "name": "Gaisano Country Mall Supermarket",
+    "address": "Gaisano Country Mall, Gov. M. Cuenco Ave., Banilad",
+    "city": "Cebu City",
+    "latitude": 10.3415,
+    "longitude": 123.9121,
+    "opening_hours": "9:00 AM - 8:30 PM"
+  },
+  "prices": [
+    {
+      "product": "regular-milled-rice-1kg",
+      "price": "50.00",
+      "in_stock": true
+    },
+    {
+      "product": "well-milled-rice-5kg",
+      "price": "278.75",
+      "in_stock": false
+    },
+    {
+      "product": "gardenia-classic-white-bread-600g",
+      "price": "77.25",
+      "in_stock": false
+    },
+    {
+      "product": "fresh-eggs-medium",
+      "price": "100.50",
+      "in_stock": true
+    },
+    {
+      "product": "alaska-evaporada-370ml",
+      "price": "36.25",
+      "in_stock": true
+    },
+    {
+      "product": "bear-brand-powdered-milk-300g",
+      "price": "113.00",
+      "in_stock": true
+    },
+    {
+      "product": "whole-chicken",
+      "price": "200.75",
+      "in_stock": true
+    },
+    {
+      "product": "pork-kasim",
+      "price": "328.50",
+      "in_stock": true
+    },
+    {
+      "product": "pork-liempo",
+      "price": "390.75",
+      "in_stock": true
+    },
+    {
+      "product": "bangus-milkfish",
+      "price": "214.75",
+      "in_stock": true
+    },
+    {
+      "product": "galunggong-round-scad",
+      "price": "241.50",
+      "in_stock": true
+    },
+    {
+      "product": "purefoods-tender-juicy-hotdog-1kg",
+      "price": "230.75",
+      "in_stock": true
+    },
+    {
+      "product": "555-sardines-in-tomato-sauce-155g",
+      "price": "22.75",
+      "in_stock": true
+    },
+    {
+      "product": "ligo-sardines-in-tomato-sauce-155g",
+      "price": "23.25",
+      "in_stock": true
+    },
+    {
+      "product": "century-tuna-flakes-in-oil-155g",
+      "price": "36.50",
+      "in_stock": true
+    },
+    {
+      "product": "argentina-corned-beef-150g",
+      "price": "38.75",
+      "in_stock": true
+    },
+    {
+      "product": "lucky-me-pancit-canton-original-60g",
+      "price": "16.50",
+      "in_stock": true
+    },
+    {
+      "product": "lucky-me-beef-instant-noodles-55g",
+      "price": "9.75",
+      "in_stock": true
+    },
+    {
+      "product": "datu-puti-soy-sauce-1l",
+      "price": "43.25",
+      "in_stock": true
+    },
+    {
+      "product": "datu-puti-vinegar-1l",
+      "price": "36.75",
+      "in_stock": true
+    },
+    {
+      "product": "iodized-salt-1kg",
+      "price": "24.75",
+      "in_stock": true
+    },
+    {
+      "product": "refined-sugar-1kg",
+      "price": "82.25",
+      "in_stock": true
+    },
+    {
+      "product": "nescafe-classic-50g",
+      "price": "74.75",
+      "in_stock": true
+    },
+    {
+      "product": "milo-powdered-drink-300g",
+      "price": "97.25",
+      "in_stock": true
+    },
+    {
+      "product": "coca-cola-1-5l",
+      "price": "70.50",
+      "in_stock": true
+    },
+    {
+      "product": "nature-s-spring-drinking-water-1l",
+      "price": "22.00",
+      "in_stock": true
+    },
+    {
+      "product": "native-garlic",
+      "price": "147.75",
+      "in_stock": true
+    },
+    {
+      "product": "tomato",
+      "price": "98.50",
+      "in_stock": true
+    },
+    {
+      "product": "potato",
+      "price": "106.50",
+      "in_stock": true
+    },
+    {
+      "product": "cabbage",
+      "price": "79.75",
+      "in_stock": true
+    },
+    {
+      "product": "carrots",
+      "price": "118.50",
+      "in_stock": true
+    },
+    {
+      "product": "lakatan-banana",
+      "price": "101.75",
+      "in_stock": false
+    },
+    {
+      "product": "rebisco-crackers-sandwich-10s",
+      "price": "68.25",
+      "in_stock": true
+    },
+    {
+      "product": "safeguard-bar-soap-130g",
+      "price": "56.00",
+      "in_stock": true
+    },
+    {
+      "product": "colgate-toothpaste-150ml",
+      "price": "108.50",
+      "in_stock": true
+    },
+    {
+      "product": "joy-dishwashing-liquid-250ml",
+      "price": "52.00",
+      "in_stock": true
+    },
+    {
+      "product": "surf-powder-detergent-1kg",
+      "price": "97.00",
+      "in_stock": true
+    }
+  ]
+}
