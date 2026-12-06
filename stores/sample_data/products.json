@@ -1,0 +1,285 @@
+{
+  "sample_data": true,
+  "products": [
+    {
+      "slug": "regular-milled-rice-1kg",
+      "name": "Regular Milled Rice 1kg",
+      "category": "grains",
+      "unit": "kg",
+      "size": "1 kg"
+    },
+    {
+      "slug": "well-milled-rice-5kg",
+      "name": "Well-Milled Rice 5kg",
+      "category": "grains",
+      "unit": "sack",
+      "size": "5 kg"
+    },
+    {
+      "slug": "gardenia-classic-white-bread-600g",
+      "name": "Gardenia Classic White Bread 600g",
+      "category": "grains",
+      "unit": "pack",
+      "size": "600 g"
+    },
+    {
+      "slug": "fresh-eggs-medium",
+      "name": "Fresh Eggs Medium",
+      "category": "dairy",
+      "unit": "dozen",
+      "size": "12 pcs"
+    },
+    {
+      "slug": "alaska-evaporada-370ml",
+      "name": "Alaska Evaporada 370mL",
+      "category": "dairy",
+      "unit": "can",
+      "size": "370 mL"
+    },
+    {
+      "slug": "bear-brand-powdered-milk-300g",
+      "name": "Bear Brand Powdered Milk 300g",
+      "category": "dairy",
+      "unit": "pack",
+      "size": "300 g"
+    },
+    {
+      "slug": "whole-chicken",
+      "name": "Whole Chicken",
+      "category": "meat",
+      "unit": "kg",
+      "size": "per kg"
+    },
+    {
+      "slug": "pork-kasim",
+      "name": "Pork Kasim",
+      "category": "meat",
+      "unit": "kg",
+      "size": "per kg"
+    },
+    {
+      "slug": "pork-liempo",
+      "name": "Pork Liempo",
+      "category": "meat",
+      "unit": "kg",
+      "size": "per kg"
+    },
+    {
+      "slug": "bangus-milkfish",
+      "name": "Bangus (Milkfish)",
+      "category": "meat",
+      "unit": "kg",
+      "size": "per kg"
+    },
+    {
+      "slug": "galunggong-round-scad",
+      "name": "Galunggong (Round Scad)",
+      "category": "meat",
+      "unit": "kg",
+      "size": "per kg"
+    },
+    {
+      "slug": "purefoods-tender-juicy-hotdog-1kg",
+      "name": "Purefoods Tender Juicy Hotdog 1kg",
+      "category": "meat",
+      "unit": "pack",
+      "size": "1 kg"
+    },
+    {
+      "slug": "555-sardines-in-tomato-sauce-155g",
+      "name": "555 Sardines in Tomato Sauce 155g",
+      "category": "canned",
+      "unit": "can",
+      "size": "155 g"
+    },
+    {
+      "slug": "ligo-sardines-in-tomato-sauce-155g",
+      "name": "Ligo Sardines in Tomato Sauce 155g",
+      "category": "canned",
+      "unit": "can",
+      "size": "155 g"
+    },
+    {
+      "slug": "century-tuna-flakes-in-oil-155g",
+      "name": "Century Tuna Flakes in Oil 155g",
+      "category": "canned",
+      "unit": "can",
+      "size": "155 g"
+    },
+    {
+      "slug": "argentina-corned-beef-150g",
+      "name": "Argentina Corned Beef 150g",
+      "category": "canned",
+      "unit": "can",
+      "size": "150 g"
+    },
+    {
+      "slug": "lucky-me-pancit-canton-original-60g",
+      "name": "Lucky Me Pancit Canton Original 60g",
+      "category": "canned",
+      "unit": "pack",
+      "size": "60 g"
+    },
+    {
+      "slug": "lucky-me-beef-instant-noodles-55g",
+      "name": "Lucky Me Beef Instant Noodles 55g",
+      "category": "canned",
+      "unit": "pack",
+      "size": "55 g"
+    },
+    {
+      "slug": "datu-puti-soy-sauce-1l",
+      "name": "Datu Puti Soy Sauce 1L",
+      "category": "condiments",
+      "unit": "bottle",
+      "size": "1 L"
+    },
+    {
+      "slug": "datu-puti-vinegar-1l",
+      "name": "Datu Puti Vinegar 1L",
+      "category": "condiments",
+      "unit": "bottle",
+      "size": "1 L"
+    },
+    {
+      "slug": "ufc-banana-catsup-320g",
+      "name": "UFC Banana Catsup 320g",
+      "category": "condiments",
+      "unit": "pack",
+      "size": "320 g"
+    },
+    {
+      "slug": "iodized-salt-1kg",
+      "name": "Iodized Salt 1kg",
+      "category": "condiments",
+      "unit": "pack",
+      "size": "1 kg"
+    },
+    {
+      "slug": "refined-sugar-1kg",
+      "name": "Refined Sugar 1kg",
+      "category": "condiments",
+      "unit": "kg",
+      "size": "1 kg"
+    },
+    {
+      "slug": "baguio-pure-vegetable-oil-1l",
+      "name": "Baguio Pure Vegetable Oil 1L",
+      "category": "condiments",
+      "unit": "bottle",
+      "size": "1 L"
+    },
+    {
+      "slug": "nescafe-classic-50g",
+      "name": "Nescafe Classic 50g",
+      "category": "beverages",
+      "unit": "pack",
+      "size": "50 g"
+    },
+    {
+      "slug": "milo-powdered-drink-300g",
+      "name": "Milo Powdered Drink 300g",
+      "category": "beverages",
+      "unit": "pack",
+      "size": "300 g"
+    },
+    {
+      "slug": "coca-cola-1-5l",
+      "name": "Coca-Cola 1.5L",
+      "category": "beverages",
+      "unit": "bottle",
+      "size": "1.5 L"
+    },
+    {
+      "slug": "nature-s-spring-drinking-water-1l",
+      "name": "Nature's Spring Drinking Water 1L",
+      "category": "beverages",
+      "unit": "bottle",
+      "size": "1 L"
+    },
+    {
+      "slug": "red-onion",
+      "name": "Red Onion",
+      "category": "produce",
+      "unit": "kg",
+      "size": "per kg"
+    },
+    {
+      "slug": "native-garlic",
+      "name": "Native Garlic",
+      "category": "produce",
+      "unit": "kg",
+      "size": "per kg"
+    },
+    {
+      "slug": "tomato",
+      "name": "Tomato",
+      "category": "produce",
+      "unit": "kg",
+      "size": "per kg"
+    },
+    {
+      "slug": "potato",
+      "name": "Potato",
+      "category": "produce",
+      "unit": "kg",
+      "size": "per kg"
+    },
+    {
+      "slug": "cabbage",
+      "name": "Cabbage",
+      "category": "produce",
+      "unit": "kg",
+      "size": "per kg"
+    },
+    {
+      "slug": "carrots",
+      "name": "Carrots",
+      "category": "produce",
+      "unit": "kg",
+      "size": "per kg"
+    },
+    {
+      "slug": "lakatan-banana",
+      "name": "Lakatan Banana",
+      "category": "produce",
+      "unit": "kg",
+      "size": "per kg"
+    },
+    {
+      "slug": "rebisco-crackers-sandwich-10s",
+      "name": "Rebisco Crackers Sandwich 10s",
+      "category": "snacks",
+      "unit": "pack",
+      "size": "10 x 32 g"
+    },
+    {
+      "slug": "safeguard-bar-soap-130g",
+      "name": "Safeguard Bar Soap 130g",
+      "category": "household",
+      "unit": "pc",
+      "size": "130 g"
+    },
+    {
+      "slug": "colgate-toothpaste-150ml",
+      "name": "Colgate Toothpaste 150mL",
+      "category": "household",
+      "unit": "pc",
+      "size": "150 mL"
+    },
+    {
+      "slug": "joy-dishwashing-liquid-250ml",
+      "name": "Joy Dishwashing Liquid 250mL",
+      "category": "household",
+      "unit": "bottle",
+      "size": "250 mL"
+    },
+    {
+      "slug": "surf-powder-detergent-1kg",
+      "name": "Surf Powder Detergent 1kg",
+      "category": "household",
+      "unit": "pack",
+      "size": "1 kg"
+    }
+  ]
+}

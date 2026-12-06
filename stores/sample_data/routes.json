@@ -1,0 +1,230 @@
+{
+  "sample_data": true,
+  "note": "Distances are estimated from approximate coordinates (straight line x 1.35). One row covers both directions.",
+  "routes": [
+    {
+      "from_store": "sm-supermarket-sm-city-cebu",
+      "to_store": "sm-supermarket-sm-seaside-city-cebu",
+      "distance_km": "7.17",
+      "travel_minutes": 31,
+      "jeepney_fare": "20.20",
+      "taxi_fare": "208.75"
+    },
+    {
+      "from_store": "sm-supermarket-sm-city-cebu",
+      "to_store": "robinsons-supermarket-robinsons-galleria-cebu",
+      "distance_km": "1.68",
+      "travel_minutes": 10,
+      "jeepney_fare": "13.00",
+      "taxi_fare": "92.75"
+    },
+    {
+      "from_store": "sm-supermarket-sm-city-cebu",
+      "to_store": "robinsons-supermarket-robinsons-fuente",
+      "distance_km": "3.83",
+      "travel_minutes": 18,
+      "jeepney_fare": "13.00",
+      "taxi_fare": "137.75"
+    },
+    {
+      "from_store": "sm-supermarket-sm-city-cebu",
+      "to_store": "metro-supermarket-ayala-center-cebu",
+      "distance_km": "2.13",
+      "travel_minutes": 12,
+      "jeepney_fare": "13.00",
+      "taxi_fare": "102.75"
+    },
+    {
+      "from_store": "sm-supermarket-sm-city-cebu",
+      "to_store": "metro-supermarket-colon",
+      "distance_km": "3.47",
+      "travel_minutes": 17,
+      "jeepney_fare": "13.00",
+      "taxi_fare": "130.75"
+    },
+    {
+      "from_store": "sm-supermarket-sm-city-cebu",
+      "to_store": "gaisano-country-mall-supermarket",
+      "distance_km": "4.56",
+      "travel_minutes": 21,
+      "jeepney_fare": "14.80",
+      "taxi_fare": "153.50"
+    },
+    {
+      "from_store": "sm-supermarket-sm-city-cebu",
+      "to_store": "puregold-mandaue",
+      "distance_km": "3.86",
+      "travel_minutes": 18,
+      "jeepney_fare": "13.00",
+      "taxi_fare": "138.00"
+    },
+    {
+      "from_store": "sm-supermarket-sm-seaside-city-cebu",
+      "to_store": "robinsons-supermarket-robinsons-galleria-cebu",
+      "distance_km": "5.52",
+      "travel_minutes": 25,
+      "jeepney_fare": "16.60",
+      "taxi_fare": "174.50"
+    },
+    {
+      "from_store": "sm-supermarket-sm-seaside-city-cebu",
+      "to_store": "robinsons-supermarket-robinsons-fuente",
+      "distance_km": "4.87",
+      "travel_minutes": 22,
+      "jeepney_fare": "14.80",
+      "taxi_fare": "159.75"
+    },
+    {
+      "from_store": "sm-supermarket-sm-seaside-city-cebu",
+      "to_store": "metro-supermarket-ayala-center-cebu",
+      "distance_km": "6.59",
+      "travel_minutes": 29,
+      "jeepney_fare": "18.40",
+      "taxi_fare": "197.00"
+    },
+    {
+      "from_store": "sm-supermarket-sm-seaside-city-cebu",
+      "to_store": "metro-supermarket-colon",
+      "distance_km": "3.71",
+      "travel_minutes": 18,
+      "jeepney_fare": "13.00",
+      "taxi_fare": "136.00"
+    },
+    {
+      "from_store": "sm-supermarket-sm-seaside-city-cebu",
+      "to_store": "gaisano-country-mall-supermarket",
+      "distance_km": "10.13",
+      "travel_minutes": 42,
+      "jeepney_fare": "25.60",
+      "taxi_fare": "270.75"
+    },
+    {
+      "from_store": "sm-supermarket-sm-seaside-city-cebu",
+      "to_store": "puregold-mandaue",
+      "distance_km": "10.58",
+      "travel_minutes": 44,
+      "jeepney_fare": "25.60",
+      "taxi_fare": "280.75"
+    },
+    {
+      "from_store": "robinsons-supermarket-robinsons-galleria-cebu",
+      "to_store": "robinsons-supermarket-robinsons-fuente",
+      "distance_km": "2.99",
+      "travel_minutes": 15,
+      "jeepney_fare": "13.00",
+      "taxi_fare": "120.25"
+    },
+    {
+      "from_store": "robinsons-supermarket-robinsons-galleria-cebu",
+      "to_store": "metro-supermarket-ayala-center-cebu",
+      "distance_km": "2.34",
+      "travel_minutes": 13,
+      "jeepney_fare": "13.00",
+      "taxi_fare": "107.50"
+    },
+    {
+      "from_store": "robinsons-supermarket-robinsons-galleria-cebu",
+      "to_store": "metro-supermarket-colon",
+      "distance_km": "1.84",
+      "travel_minutes": 11,
+      "jeepney_fare": "13.00",
+      "taxi_fare": "96.75"
+    },
+    {
+      "from_store": "robinsons-supermarket-robinsons-galleria-cebu",
+      "to_store": "gaisano-country-mall-supermarket",
+      "distance_km": "5.72",
+      "travel_minutes": 25,
+      "jeepney_fare": "16.60",
+      "taxi_fare": "177.25"
+    },
+    {
+      "from_store": "robinsons-supermarket-robinsons-galleria-cebu",
+      "to_store": "puregold-mandaue",
+      "distance_km": "5.42",
+      "travel_minutes": 24,
+      "jeepney_fare": "16.60",
+      "taxi_fare": "171.25"
+    },
+    {
+      "from_store": "robinsons-supermarket-robinsons-fuente",
+      "to_store": "metro-supermarket-ayala-center-cebu",
+      "distance_km": "2.13",
+      "travel_minutes": 12,
+      "jeepney_fare": "13.00",
+      "taxi_fare": "102.75"
+    },
+    {
+      "from_store": "robinsons-supermarket-robinsons-fuente",
+      "to_store": "metro-supermarket-colon",
+      "distance_km": "2.42",
+      "travel_minutes": 13,
+      "jeepney_fare": "13.00",
+      "taxi_fare": "108.75"
+    },
+    {
+      "from_store": "robinsons-supermarket-robinsons-fuente",
+      "to_store": "gaisano-country-mall-supermarket",
+      "distance_km": "5.32",
+      "travel_minutes": 24,
+      "jeepney_fare": "16.60",
+      "taxi_fare": "169.75"
+    },
+    {
+      "from_store": "robinsons-supermarket-robinsons-fuente",
+      "to_store": "puregold-mandaue",
+      "distance_km": "6.13",
+      "travel_minutes": 27,
+      "jeepney_fare": "18.40",
+      "taxi_fare": "186.75"
+    },
+    {
+      "from_store": "metro-supermarket-ayala-center-cebu",
+      "to_store": "metro-supermarket-colon",
+      "distance_km": "3.20",
+      "travel_minutes": 16,
+      "jeepney_fare": "13.00",
+      "taxi_fare": "125.25"
+    },
+    {
+      "from_store": "metro-supermarket-ayala-center-cebu",
+      "to_store": "gaisano-country-mall-supermarket",
+      "distance_km": "3.65",
+      "travel_minutes": 18,
+      "jeepney_fare": "13.00",
+      "taxi_fare": "135.25"
+    },
+    {
+      "from_store": "metro-supermarket-ayala-center-cebu",
+      "to_store": "puregold-mandaue",
+      "distance_km": "4.06",
+      "travel_minutes": 19,
+      "jeepney_fare": "14.80",
+      "taxi_fare": "142.75"
+    },
+    {
+      "from_store": "metro-supermarket-colon",
+      "to_store": "gaisano-country-mall-supermarket",
+      "distance_km": "6.85",
+      "travel_minutes": 30,
+      "jeepney_fare": "18.40",
+      "taxi_fare": "202.50"
+    },
+    {
+      "from_store": "metro-supermarket-colon",
+      "to_store": "puregold-mandaue",
+      "distance_km": "6.97",
+      "travel_minutes": 30,
+      "jeepney_fare": "18.40",
+      "taxi_fare": "204.00"
+    },
+    {
+      "from_store": "gaisano-country-mall-supermarket",
+      "to_store": "puregold-mandaue",
+      "distance_km": "2.12",
+      "travel_minutes": 12,
+      "jeepney_fare": "13.00",
+      "taxi_fare": "102.50"
+    }
+  ]
+}
