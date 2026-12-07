@@ -1,0 +1,201 @@
+{
+  "sample_data": true,
+  "price_date": "2026-12-01",
+  "store": {
+    "slug": "puregold-mandaue",
+    "chain": "Puregold",
+    "name": "Puregold - Mandaue",
+    "address": "A. S. Fortuna St., Mandaue City (sample branch)",
+    "city": "Mandaue City",
+    "latitude": 10.3364,
+    "longitude": 123.9255,
+    "opening_hours": "8:00 AM - 10:00 PM"
+  },
+  "prices": [
+    {
+      "product": "regular-milled-rice-1kg",
+      "price": "47.75",
+      "in_stock": true
+    },
+    {
+      "product": "gardenia-classic-white-bread-600g",
+      "price": "80.25",
+      "in_stock": true
+    },
+    {
+      "product": "fresh-eggs-medium",
+      "price": "96.00",
+      "in_stock": true
+    },
+    {
+      "product": "alaska-evaporada-370ml",
+      "price": "37.25",
+      "in_stock": false
+    },
+    {
+      "product": "bear-brand-powdered-milk-300g",
+      "price": "101.25",
+      "in_stock": true
+    },
+    {
+      "product": "whole-chicken",
+      "price": "210.50",
+      "in_stock": false
+    },
+    {
+      "product": "pork-kasim",
+      "price": "346.00",
+      "in_stock": true
+    },
+    {
+      "product": "pork-liempo",
+      "price": "373.50",
+      "in_stock": true
+    },
+    {
+      "product": "bangus-milkfish",
+      "price": "215.50",
+      "in_stock": true
+    },
+    {
+      "product": "galunggong-round-scad",
+      "price": "243.50",
+      "in_stock": true
+    },
+    {
+      "product": "purefoods-tender-juicy-hotdog-1kg",
+      "price": "239.25",
+      "in_stock": true
+    },
+    {
+      "product": "555-sardines-in-tomato-sauce-155g",
+      "price": "21.75",
+      "in_stock": true
+    },
+    {
+      "product": "century-tuna-flakes-in-oil-155g",
+      "price": "37.00",
+      "in_stock": false
+    },
+    {
+      "product": "argentina-corned-beef-150g",
+      "price": "38.75",
+      "in_stock": true
+    },
+    {
+      "product": "lucky-me-pancit-canton-original-60g",
+      "price": "15.75",
+      "in_stock": true
+    },
+    {
+      "product": "lucky-me-beef-instant-noodles-55g",
+      "price": "9.75",
+      "in_stock": true
+    },
+    {
+      "product": "datu-puti-soy-sauce-1l",
+      "price": "42.50",
+      "in_stock": true
+    },
+    {
+      "product": "datu-puti-vinegar-1l",
+      "price": "36.25",
+      "in_stock": true
+    },
+    {
+      "product": "ufc-banana-catsup-320g",
+      "price": "28.50",
+      "in_stock": true
+    },
+    {
+      "product": "iodized-salt-1kg",
+      "price": "25.50",
+      "in_stock": true
+    },
+    {
+      "product": "refined-sugar-1kg",
+      "price": "79.00",
+      "in_stock": true
+    },
+    {
+      "product": "baguio-pure-vegetable-oil-1l",
+      "price": "104.75",
+      "in_stock": true
+    },
+    {
+      "product": "nescafe-classic-50g",
+      "price": "69.75",
+      "in_stock": true
+    },
+    {
+      "product": "milo-powdered-drink-300g",
+      "price": "93.50",
+      "in_stock": true
+    },
+    {
+      "product": "coca-cola-1-5l",
+      "price": "69.75",
+      "in_stock": true
+    },
+    {
+      "product": "nature-s-spring-drinking-water-1l",
+      "price": "21.75",
+      "in_stock": true
+    },
+    {
+      "product": "red-onion",
+      "price": "166.75",
+      "in_stock": true
+    },
+    {
+      "product": "native-garlic",
+      "price": "139.25",
+      "in_stock": true
+    },
+    {
+      "product": "potato",
+      "price": "114.25",
+      "in_stock": true
+    },
+    {
+      "product": "cabbage",
+      "price": "84.75",
+      "in_stock": true
+    },
+    {
+      "product": "carrots",
+      "price": "115.75",
+      "in_stock": true
+    },
+    {
+      "product": "lakatan-banana",
+      "price": "105.75",
+      "in_stock": true
+    },
+    {
+      "product": "rebisco-crackers-sandwich-10s",
+      "price": "69.75",
+      "in_stock": false
+    },
+    {
+      "product": "safeguard-bar-soap-130g",
+      "price": "55.00",
+      "in_stock": true
+    },
+    {
+      "product": "colgate-toothpaste-150ml",
+      "price": "111.75",
+      "in_stock": true
+    },
+    {
+      "product": "joy-dishwashing-liquid-250ml",
+      "price": "49.00",
+      "in_stock": true
+    },
+    {
+      "product": "surf-powder-detergent-1kg",
+      "price": "96.00",
+      "in_stock": true
+    }
+  ]
+}
