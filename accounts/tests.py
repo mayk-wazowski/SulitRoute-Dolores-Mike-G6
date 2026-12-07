@@ -1,6 +1,11 @@
+from io import StringIO
+
 from django.contrib.auth.models import User
+from django.core.management import call_command
 from django.test import TestCase
 from django.urls import reverse
+
+from shopping.models import ShoppingList
 
 from .models import Profile
 
@@ -46,3 +51,14 @@ class AccountTests(TestCase):
         self.assertEqual(response.status_code, 404)
         self.assertTemplateUsed(response, '404.html')
         self.assertNotContains(response, 'Traceback', status_code=404)
+
+
+class SeedDemoCommandTests(TestCase):
+    def test_seed_demo_creates_one_account_per_role_and_a_sample_list(self):
+        call_command('seed_demo', password=PASSWORD, stdout=StringIO())
+        call_command('seed_demo', password=PASSWORD, stdout=StringIO())  # safe to re-run
+        self.assertEqual(Profile.objects.get(user__username='demo_shopper').role, 'shopper')
+        self.assertEqual(Profile.objects.get(user__username='demo_admin').role, 'admin')
+        self.assertTrue(self.client.login(username='demo_shopper', password=PASSWORD))
+        self.assertEqual(ShoppingList.objects.filter(owner__username='demo_shopper').count(), 1)
+        self.assertEqual(ShoppingList.objects.get(owner__username='demo_shopper').items.count(), 6)
