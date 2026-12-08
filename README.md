@@ -101,9 +101,8 @@ The live site runs on Render's free plan from the `main` branch, with the databa
    - Build command: `./build.sh` (installs `requirements.txt`, runs `collectstatic` and `migrate`, then loads the test accounts and sample stores)
    - Start command: `gunicorn sulitroute.wsgi:application`
    - `DEBUG=False`, `SERVE_MEDIA=True`, `SECURE_SSL_REDIRECT=True`
-3. In the Render dashboard, set the secret environment variables:
-   - `SECRET_KEY`: a new random key (see Setup step 2). Never reuse the old key from the repo history.
-   - `DATABASE_URL`: the Supabase URI from step 1.
+   - `SECRET_KEY`: Render generates a new random key for the service, so no key is ever written down or committed.
+3. When Render asks for the secret values, paste `DATABASE_URL`: the Supabase URI from step 1.
    Render adds its own `RENDER_EXTERNAL_HOSTNAME`, which the settings put into `ALLOWED_HOSTS` and `CSRF_TRUSTED_ORIGINS`. Add a custom domain to `ALLOWED_HOSTS` / `CSRF_TRUSTED_ORIGINS` yourself.
 4. Deploy. `build.sh` also runs `seed_demo` and `load_sample_stores`, so the test accounts and sample store prices are ready after every deploy (both commands are safe to run again). To use your own test password, set `DEMO_PASSWORD` in Render before deploying.
 5. Check in a private window: the site opens over HTTPS, login works for both test accounts, CSS loads, and an unknown URL like `/does-not-exist/` shows the custom 404 page.
