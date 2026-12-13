@@ -8,7 +8,7 @@
     <div class="band-inner">
         <p class="eyebrow"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-calendar"/></svg> {% now "l, F j" %}</p>
         <h1>Hi, {{ user.first_name|default:user.username }}</h1>
-        <p>{% if next_trip %}Here's your next grocery trip.{% else %}Let's plan your first grocery trip.{% endif %}</p>
+        <p class="hide-sm">{% if next_trip %}Here's your next grocery trip.{% else %}Let's plan your first grocery trip.{% endif %}</p>
     </div>
 </header>
 {% endblock %}
@@ -21,15 +21,15 @@
     <div class="hero-grid">
         <div>
             <p class="eyebrow"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-cart"/></svg> Next trip</p>
-            <h2 id="next-trip" style="font-size: 30px">{{ l.name }}</h2>
-            <div class="chips" style="margin-bottom: 20px">
+            <h2 id="next-trip" class="hero-title">{{ l.name }}</h2>
+            <div class="chips hero-chips">
                 <span class="chip"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>{% if l.shopping_date %}{{ l.shopping_date|date:"D, M j" }}{% else %}No date set{% endif %}</span>
                 <span class="chip"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg>{{ l.items.all|length }} item{{ l.items.all|length|pluralize }}</span>
-                <span class="chip"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>{{ l.items.all|bought_count }} in cart</span>
+                <span class="chip hide-sm"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>{{ l.items.all|bought_count }} in cart</span>
             </div>
             <div class="actions">
                 <a class="btn btn-mint" href="{{ l.get_absolute_url }}">Open list <svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></a>
-                <a class="btn btn-outline-light" href="{{ l.get_absolute_url }}#add-item"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg> Add items</a>
+                <a class="btn btn-outline-light hide-sm" href="{{ l.get_absolute_url }}#add-item"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg> Add items</a>
             </div>
         </div>
         <div class="hero-budget">
@@ -42,8 +42,8 @@
                     <dt>{% if l.is_over_budget %}Over budget by{% else %}Left to spend{% endif %}</dt>
                     <dd style="font-size: 24px; color: {% if l.is_over_budget %}#FF9B8F{% else %}var(--mint){% endif %}">{% if l.is_over_budget %}{{ l.over_by|peso }}{% else %}{{ l.remaining|peso }}{% endif %}</dd>
                 </div>
-                <div><dt>Estimated total</dt><dd>{{ l.estimated_total|peso }}</dd></div>
-                <div><dt>Budget</dt><dd>{{ l.budget|peso }}</dd></div>
+                <div class="hide-sm"><dt>Estimated total</dt><dd>{{ l.estimated_total|peso }}</dd></div>
+                <div class="hide-sm"><dt>Budget</dt><dd>{{ l.budget|peso }}</dd></div>
             </dl>
         </div>
     </div>
@@ -54,7 +54,7 @@
     <div class="hero-grid">
         <div>
             <p class="eyebrow"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-cart"/></svg> Get started</p>
-            <h2 style="font-size: 30px">Plan your first grocery trip</h2>
+            <h2 class="hero-title">Plan your first grocery trip</h2>
             <p>Make a list, set a budget, and see your estimated total before you go.</p>
             <a class="btn btn-mint" href="{% url 'shopping:list_create' %}"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg> New shopping list</a>
         </div>

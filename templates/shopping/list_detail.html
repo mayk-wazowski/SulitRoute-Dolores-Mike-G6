@@ -13,12 +13,12 @@
                 <h1>{{ l.name }}</h1>
                 <div class="chips">
                     {% if not can_edit %}<span class="chip"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>Owned by {{ l.owner.username }}</span>{% endif %}
-                    <span class="chip"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>{% if l.shopping_date %}Shopping on {{ l.shopping_date|date:"D, M j, Y" }}{% else %}No date set{% endif %}</span>
-                    <span class="chip"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg>{{ items|length }} item{{ items|length|pluralize }}</span>
+                    <span class="chip"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>{% if l.shopping_date %}Shopping on {{ l.shopping_date|date:"D, M j" }}{% else %}No date set{% endif %}</span>
+                    <span class="chip hide-sm"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg>{{ items|length }} item{{ items|length|pluralize }}</span>
                 </div>
             </div>
             {% if can_edit %}
-            <div class="actions">
+            <div class="actions band-actions">
                 <a class="btn btn-outline-light" href="{% url 'shopping:list_edit' l.pk %}"><svg class="icon" aria-hidden="true"><use href="#i-edit"/></svg> Edit list</a>
                 <a class="btn btn-outline-light" href="{% url 'shopping:list_delete' l.pk %}"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg> Delete</a>
             </div>
@@ -39,8 +39,11 @@
 
         <section class="card items-card" aria-labelledby="items-head">
             <div class="card-title">
-                <h2 id="items-head">Items</h2>
-                {% if items %}<span class="cart-progress">{{ items|bought_count }} of {{ items|length }} in cart · {{ items|to_buy_total|peso }} to buy</span>{% endif %}
+                <div>
+                    <h2 id="items-head">Items</h2>
+                    {% if items %}<span class="cart-progress">{{ items|bought_count }} of {{ items|length }} in cart · {{ items|to_buy_total|peso }} to buy</span>{% endif %}
+                </div>
+                {% if can_edit %}<a class="btn btn-secondary btn-sm phone-only" href="#add-item"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-plus"/></svg> Add item</a>{% endif %}
             </div>
             {% if items %}
                 <div class="cart-bar" aria-hidden="true"><span style="width: {% widthratio items|bought_count items|length 100 %}%"></span></div>
@@ -50,7 +53,7 @@
                     <div class="aisle-head">
                         <span class="tile-icon {{ aisle.list.0.category|category_tint }}" aria-hidden="true"><svg class="icon"><use href="#{{ aisle.list.0.category|category_icon }}"/></svg></span>
                         <h3>{{ aisle.grouper }}</h3>
-                        <span class="aisle-meta">{{ aisle.list|length }} item{{ aisle.list|length|pluralize }} · {{ aisle.list|aisle_total|peso }}</span>
+                        <span class="aisle-meta"><span class="hide-sm">{{ aisle.list|length }} item{{ aisle.list|length|pluralize }} · </span>{{ aisle.list|aisle_total|peso }}</span>
                     </div>
                     <ul class="items">
                     {% for item in aisle.list %}
@@ -121,7 +124,6 @@
 </div>
 
 {% if can_edit %}
-<a class="btn sticky-action" href="#add-item"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg> Add item</a>
 <script>
 (function () {
     var qty = document.getElementById('id_quantity');
@@ -138,7 +140,6 @@
     }
     qty.addEventListener('input', update);
     price.addEventListener('input', update);
-    document.body.classList.add('has-sticky');
 })();
 </script>
 {% endif %}

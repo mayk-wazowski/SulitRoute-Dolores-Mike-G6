@@ -593,16 +593,6 @@ td.num, th.num { text-align: right; white-space: nowrap; font-variant-numeric: t
 .add-card .form-row { grid-template-columns: 1fr 1fr; }
 .add-card .form-row > .field:nth-child(1), .add-card .form-row > .field:nth-child(2), .add-card .form-row > .field:nth-child(5) { grid-column: 1 / -1; }
 
-/* Sticky add action on phones */
-.sticky-action { display: none; }
-@media (max-width: 767px) {
-    .sticky-action {
-        display: flex; position: fixed; right: var(--pad); bottom: 92px; z-index: 19;
-        border-radius: 999px; padding: 0 22px; box-shadow: 0 10px 24px -6px rgba(13, 29, 69, .5);
-    }
-    body.has-sticky { padding-bottom: 150px; }
-}
-
 /* --------------------------------------------------------------------------
    Auth pages: split screen
    -------------------------------------------------------------------------- */
@@ -705,8 +695,54 @@ footer.site-footer {
     .receipt-phone { display: none; }
     .receipt-desk { display: block; }
 }
+
+/* --------------------------------------------------------------------------
+   Phone spacing: one idea per block, more air between blocks
+   -------------------------------------------------------------------------- */
+.hero-title { font-size: 30px; margin-bottom: 10px; }
+.hero-chips { margin-bottom: 24px; }
+.phone-only { display: none !important; }
 @media (max-width: 767px) {
-    .hero .actions { flex-wrap: nowrap; }
-    .hero .actions .btn { flex: 1; padding: 0 12px; }
-    .hero h2 { font-size: 26px !important; }
+    .phone-only { display: inline-flex !important; }
+    body.has-tabbar { padding-bottom: 96px; }
+    .container { padding-bottom: 32px; }
+    .band-inner { padding: 24px var(--pad) 76px; }
+    .band h1 { font-size: 27px; margin-bottom: 6px; }
+    .band .chips { gap: 4px 14px; }
+    .band-row { gap: 20px; }
+    .band-actions { gap: 10px; flex-wrap: nowrap; }
+    .band-actions .btn { min-height: 44px; flex: 1; padding: 0 14px; font-size: 15px; }
+    .card, .receipt, .hero, .stat-strip, .grid { margin-bottom: 20px; }
+    .grid { gap: 20px; }
+    .card { padding: 22px 20px; }
+    .card.list-card { padding: 0; }
+    .card.items-card { padding: 8px 0 0; }
+    .aisle-head h3 { font-size: 15px; }
+    .item-tools .btn { width: 40px; min-height: 40px; }
+    .hero { padding: 26px 22px; border-radius: 20px; }
+    .hero-title { font-size: 25px; }
+    .hero-grid { gap: 28px; }
+    .hero .actions .btn { width: 100%; }
+    .hero-budget { gap: 22px; padding-top: 22px; border-top: 1px solid rgba(247, 243, 234, .14); }
+    .hero-budget dd { font-size: 26px !important; }
+    .ring { width: 116px; }
+    .ring::before { inset: 11px; }
+    .ring-label strong { font-size: 20px; }
+    .stat-strip { gap: 14px; }
+    .tile { padding: 16px 18px; }
+    .section-head { margin: 36px 0 16px; }
+    .receipt { padding: 24px 22px 30px; margin-bottom: 32px; }
+    .receipt-lines { gap: 10px; }
+    .receipt-rule { margin: 18px 0; }
+    .receipt-total strong { font-size: 28px; }
+    .items-card .card-title { padding: 18px 20px 6px; align-items: flex-start; }
+    .cart-progress { display: block; margin-top: 2px; }
+    .cart-bar { margin: 10px 20px 6px; }
+    .aisle-head { padding: 18px 20px 8px; margin-top: 10px; }
+    .items { padding: 0 10px 10px; }
+    .item { padding: 12px 10px; gap: 6px 14px; }
+    .list-card-body { padding: 20px 20px 18px; }
+    .list-card-top { margin-bottom: 18px; }
+    .list-card-foot { padding: 14px 20px; }
+    .add-card .form-row { gap: 0 14px; }
 }
