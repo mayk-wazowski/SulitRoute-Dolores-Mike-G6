@@ -4,7 +4,7 @@ Smart grocery route optimizer. Sulit Route helps shoppers plan a grocery trip on
 
 Built with full-stack Django (templates) and PostgreSQL on Supabase.
 
-- **Deployment link:** _to be added after the first Render deploy_ (https://sulitroute.onrender.com or the URL Render assigns)
+- **Deployment link:** https://sulitroute.onrender.com
 - **Repository:** https://github.com/mayk-wazowski/SulitRoute-Dolores-Mike-G6
 
 ## Test accounts
