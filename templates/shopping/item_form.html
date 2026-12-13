@@ -2,21 +2,25 @@
 
 {% block title %}Edit item - Sulit Route{% endblock %}
 
-{% block content %}
-<div class="narrow" style="max-width: 560px">
-    <a class="btn btn-ghost btn-sm" href="{{ item.shopping_list.get_absolute_url }}"><svg class="icon"><use href="#i-back"/></svg> Back</a>
-    <div class="page-head" style="margin-top: 8px">
-        <div>
-            <h1>Edit item</h1>
-            <p class="muted">On your list “{{ item.shopping_list.name }}”.</p>
-        </div>
+{% block band %}
+<header class="band">
+    <div class="band-inner narrow-md">
+        <a class="back-link" href="{{ item.shopping_list.get_absolute_url }}"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg> {{ item.shopping_list.name }}</a>
+        <h1>Edit item</h1>
+        <p>Change the amount, unit or price. Your list total updates when you save.</p>
     </div>
-    <div class="card">
+</header>
+{% endblock %}
+{% block main_class %} overlap{% endblock %}
+
+{% block content %}
+<div class="narrow-md">
+    <div class="card card-elevated">
         <form method="post" novalidate>
             {% csrf_token %}
             {% include "partials/form_fields.html" %}
-            <div class="actions">
-                <button type="submit" class="btn">Save item</button>
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Save item</button>
                 <a class="btn btn-secondary" href="{{ item.shopping_list.get_absolute_url }}">Cancel</a>
             </div>
         </form>

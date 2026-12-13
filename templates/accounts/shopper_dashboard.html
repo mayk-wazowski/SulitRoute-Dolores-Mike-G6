@@ -1,61 +1,94 @@
 {% extends "base.html" %}
+{% load shopping_ui %}
 
 {% block title %}Home - Sulit Route{% endblock %}
 
+{% block band %}
+<header class="band">
+    <div class="band-inner">
+        <p class="eyebrow"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-calendar"/></svg> {% now "l, F j" %}</p>
+        <h1>Hi, {{ user.first_name|default:user.username }}</h1>
+        <p class="hide-sm">{% if next_trip %}Here's your next grocery trip.{% else %}Let's plan your first grocery trip.{% endif %}</p>
+    </div>
+</header>
+{% endblock %}
+{% block main_class %} overlap{% endblock %}
+
 {% block content %}
 {% if next_trip %}
-{% with l=next_trip %}
-<section class="card hero" aria-labelledby="next-trip">
-    <span class="deco deco-1" aria-hidden="true"></span>
-    <span class="deco deco-2" aria-hidden="true"></span>
+{% with l=next_trip status=next_trip.budget_status %}
+<section class="hero" aria-labelledby="next-trip">
     <div class="hero-grid">
         <div>
-            <p class="eyebrow">Hi {{ user.first_name|default:user.username }}, your next trip</p>
-            <h1 id="next-trip">{{ l.name }}</h1>
-            <p>
-                {% if l.shopping_date %}{{ l.shopping_date|date:"l, M j" }}{% else %}No date set{% endif %}
-                · {{ l.items.all|length }} item{{ l.items.all|length|pluralize }}
-            </p>
-            <a class="btn btn-on-navy" href="{{ l.get_absolute_url }}">Open list</a>
-        </div>
-        <div>
-            <div class="hero-figure">
-                ₱{% if l.is_over_budget %}{{ l.over_by|floatformat:2 }}<small>over your ₱{{ l.budget|floatformat:2 }} budget</small>{% else %}{{ l.remaining|floatformat:2 }}<small>left of your ₱{{ l.budget|floatformat:2 }} budget</small>{% endif %}
+            <p class="eyebrow"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-cart"/></svg> Next trip</p>
+            <h2 id="next-trip" class="hero-title">{{ l.name }}</h2>
+            <div class="chips hero-chips">
+                <span class="chip"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>{% if l.shopping_date %}{{ l.shopping_date|date:"D, M j" }}{% else %}No date set{% endif %}</span>
+                <span class="chip"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg>{{ l.items.all|length }} item{{ l.items.all|length|pluralize }}</span>
+                <span class="chip hide-sm"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>{{ l.items.all|bought_count }} in cart</span>
             </div>
-            {% include "shopping/_budget.html" %}
+            <div class="actions">
+                <a class="btn btn-mint" href="{{ l.get_absolute_url }}">Open list <svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></a>
+                <a class="btn btn-outline-light hide-sm" href="{{ l.get_absolute_url }}#add-item"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg> Add items</a>
+            </div>
+        </div>
+        <div class="hero-budget">
+            <div class="ring {% if status != 'ok' %}{{ status }}{% endif %}" style="--p: {{ l.budget_used_percent }}"
+                 role="img" aria-label="{{ l.budget_used_percent }} percent of budget used">
+                <div class="ring-label"><strong>{{ l.budget_used_percent }}%</strong><span>of budget</span></div>
+            </div>
+            <dl>
+                <div>
+                    <dt>{% if l.is_over_budget %}Over budget by{% else %}Left to spend{% endif %}</dt>
+                    <dd style="font-size: 24px; color: {% if l.is_over_budget %}#FF9B8F{% else %}var(--mint){% endif %}">{% if l.is_over_budget %}{{ l.over_by|peso }}{% else %}{{ l.remaining|peso }}{% endif %}</dd>
+                </div>
+                <div class="hide-sm"><dt>Estimated total</dt><dd>{{ l.estimated_total|peso }}</dd></div>
+                <div class="hide-sm"><dt>Budget</dt><dd>{{ l.budget|peso }}</dd></div>
+            </dl>
         </div>
     </div>
 </section>
 {% endwith %}
 {% else %}
-<section class="card hero">
-    <span class="deco deco-1" aria-hidden="true"></span>
-    <span class="deco deco-2" aria-hidden="true"></span>
-    <p class="eyebrow">Hi {{ user.first_name|default:user.username }}</p>
-    <h1>Plan your first grocery trip</h1>
-    <p>Make a list, set a budget, and see your estimated total before you go.</p>
-    <a class="btn btn-on-navy" href="{% url 'shopping:list_create' %}"><svg class="icon"><use href="#i-plus"/></svg> New shopping list</a>
+<section class="hero">
+    <div class="hero-grid">
+        <div>
+            <p class="eyebrow"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-cart"/></svg> Get started</p>
+            <h2 class="hero-title">Plan your first grocery trip</h2>
+            <p>Make a list, set a budget, and see your estimated total before you go.</p>
+            <a class="btn btn-mint" href="{% url 'shopping:list_create' %}"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg> New shopping list</a>
+        </div>
+    </div>
 </section>
 {% endif %}
 
 {% if list_count %}
-<div class="card stat-strip" aria-label="Your totals">
-    <div><div class="stat-label">Shopping lists</div><div class="stat-value">{{ list_count }}</div></div>
-    <div><div class="stat-label">Total budget planned</div><div class="stat-value">₱{{ total_budget|floatformat:2 }}</div></div>
-    <div><div class="stat-label">Lists over budget</div><div class="stat-value"{% if over_budget_count %} style="color: var(--error)"{% endif %}>{{ over_budget_count }}</div></div>
+<div class="stat-strip" aria-label="Your totals">
+    <div class="tile">
+        <span class="tile-icon tint-blue" aria-hidden="true"><svg class="icon"><use href="#i-list"/></svg></span>
+        <div><div class="stat-label">Shopping lists</div><div class="stat-value">{{ list_count }}</div></div>
+    </div>
+    <div class="tile">
+        <span class="tile-icon tint-green" aria-hidden="true"><svg class="icon"><use href="#i-wallet"/></svg></span>
+        <div><div class="stat-label">Budget planned</div><div class="stat-value">{{ total_budget|peso }}</div></div>
+    </div>
+    <div class="tile">
+        <span class="tile-icon {% if over_budget_count %}tint-orange{% else %}tint-green{% endif %}" aria-hidden="true"><svg class="icon"><use href="#i-alert"/></svg></span>
+        <div><div class="stat-label">Over budget</div><div class="stat-value"{% if over_budget_count %} style="color: var(--error)"{% endif %}>{{ over_budget_count }} list{{ over_budget_count|pluralize }}</div></div>
+    </div>
 </div>
 {% endif %}
 
 {% if lists %}
 <div class="section-head">
     <h2>Other lists</h2>
-    <div class="actions">
-        <a class="btn btn-secondary btn-sm" href="{% url 'shopping:list_create' %}"><svg class="icon"><use href="#i-plus"/></svg> New list</a>
-        {% if list_count > 4 %}<a href="{% url 'shopping:list_index' %}">See all {{ list_count }}</a>{% endif %}
-    </div>
+    {% if list_count > 4 %}<a href="{% url 'shopping:list_index' %}">See all {{ list_count }} <svg class="icon icon-sm" aria-hidden="true"><use href="#i-next"/></svg></a>{% endif %}
 </div>
-{% include "shopping/_list_cards.html" %}
+{% include "shopping/_list_cards.html" with show_new=True %}
 {% elif next_trip %}
-<div class="actions"><a class="btn btn-secondary" href="{% url 'shopping:list_create' %}"><svg class="icon"><use href="#i-plus"/></svg> New list</a></div>
+<div class="section-head"><h2>Other lists</h2></div>
+<div class="grid grid-3">
+    <a class="new-list-card" href="{% url 'shopping:list_create' %}"><svg class="icon icon-lg" aria-hidden="true"><use href="#i-plus"/></svg> New list</a>
+</div>
 {% endif %}
 {% endblock %}

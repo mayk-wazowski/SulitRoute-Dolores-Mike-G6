@@ -6,18 +6,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Server error - SulitRoute</title>
     <style>
-        body { font-family: Arial, sans-serif; margin: 0; background: #EEF2F6; color: #14295C; }
-        nav { background: #14295C; padding: 12px 24px; color: #fff; font-weight: bold; font-size: 20px; }
-        .card { background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,.1); max-width: 860px; margin: 24px auto; }
-        .btn { background: #14295C; color: #fff; padding: 8px 16px; border-radius: 6px; text-decoration: none; display: inline-block; }
+        body { font-family: 'Lexend', Arial, sans-serif; margin: 0; background: #EEF2F6; color: #14295C; line-height: 1.6; }
+        header { background: #14295C; color: #F7F3EA; padding: 0 24px; min-height: 64px; display: flex; align-items: center; }
+        .logo { font-family: 'Anton', Impact, sans-serif; font-size: 26px; letter-spacing: .03em; text-transform: uppercase; }
+        .band { background: #14295C; height: 72px; }
+        .card { background: #fff; padding: 40px 24px; border-radius: 16px; box-shadow: 0 12px 28px -12px rgba(20,41,92,.28); max-width: 560px; margin: -48px auto 24px; text-align: center; }
+        .code { font: 88px/1 'Anton', Impact, sans-serif; margin-bottom: 8px; }
+        h1 { font-family: 'Poppins', Arial, sans-serif; font-size: 26px; margin: 0 0 8px; }
+        p { color: #5B6478; max-width: 420px; margin: 0 auto 20px; }
+        .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; background: #14295C; color: #F7F3EA; border-radius: 12px; text-decoration: none; font-weight: 500; }
+        .btn:focus-visible { outline: 3px solid #3B5FA8; outline-offset: 2px; }
     </style>
 </head>
 <body>
-    <nav>SulitRoute</nav>
-    <div class="card">
-        <h2>Something went wrong (500)</h2>
+    <header><span class="logo">Sulit Route</span></header>
+    <div class="band"></div>
+    <main class="card">
+        <div class="code">500</div>
+        <h1>Something went wrong</h1>
         <p>Sorry, the server ran into a problem. Your data is safe. Please try again in a moment.</p>
-        <p><a href="/" class="btn">Back to home</a></p>
-    </div>
+        <a href="/" class="btn">Back to home</a>
+    </main>
 </body>
 </html>

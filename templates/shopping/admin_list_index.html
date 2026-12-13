@@ -1,16 +1,21 @@
 {% extends "base.html" %}
+{% load shopping_ui %}
 
 {% block title %}All Shopping Lists - SulitRoute{% endblock %}
 
-{% block content %}
-<div class="page-head">
-    <div>
+{% block band %}
+<header class="band">
+    <div class="band-inner">
+        <p class="eyebrow"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-shield"/></svg> Admin</p>
         <h1>All shopping lists</h1>
-        <p class="muted">Read-only view of every shopper's lists.</p>
+        <p>Read-only view of every shopper's lists.</p>
     </div>
-</div>
+</header>
+{% endblock %}
+{% block main_class %} overlap{% endblock %}
 
-<div class="card">
+{% block content %}
+<div class="card card-elevated">
     {% if lists %}
     <div class="table-wrap">
         <table>
@@ -31,11 +36,9 @@
                     <td><a href="{{ l.get_absolute_url }}">{{ l.name }}</a></td>
                     <td>{{ l.owner.username }}</td>
                     <td class="num">{{ l.item_count }}</td>
-                    <td class="num">₱{{ l.budget|floatformat:2 }}</td>
-                    <td class="num">₱{{ l.estimated_total|floatformat:2 }}</td>
-                    <td>
-                        {% include "shopping/_status_pill.html" %}
-                    </td>
+                    <td class="num">{{ l.budget|peso }}</td>
+                    <td class="num">{{ l.estimated_total|peso }}</td>
+                    <td>{% include "shopping/_status_pill.html" %}</td>
                     <td class="hide-sm small muted">{{ l.updated_at|date:"M j, Y" }}</td>
                 </tr>
                 {% endfor %}

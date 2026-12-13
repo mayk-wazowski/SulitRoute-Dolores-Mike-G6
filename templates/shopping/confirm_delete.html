@@ -3,14 +3,15 @@
 {% block title %}Confirm delete - Sulit Route{% endblock %}
 
 {% block content %}
-<div class="narrow">
-    <div class="card">
-        <h1>Delete this?</h1>
-        <p>This will permanently delete {{ object_label }}. You can't undo this.</p>
+<div class="narrow" style="padding-top: 24px">
+    <div class="card card-elevated center" style="padding: 32px 24px">
+        <span class="tile-icon lg tint-orange" style="margin: 0 auto 16px" aria-hidden="true"><svg class="icon icon-lg"><use href="#i-trash"/></svg></span>
+        <h1 style="font-size: 26px">Delete this?</h1>
+        <p class="muted">This will permanently delete {{ object_label }}. You can't undo this.</p>
         <form method="post">
             {% csrf_token %}
-            <div class="actions">
-                <button type="submit" class="btn btn-danger"><svg class="icon"><use href="#i-trash"/></svg> Yes, delete</button>
+            <div class="form-actions" style="justify-content: center">
+                <button type="submit" class="btn btn-danger"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg> Yes, delete</button>
                 <a class="btn btn-secondary" href="{{ cancel_url }}">Cancel</a>
             </div>
         </form>
