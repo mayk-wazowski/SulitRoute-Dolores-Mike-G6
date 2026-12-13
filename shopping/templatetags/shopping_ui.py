@@ -134,3 +134,12 @@ def item_picture(item):
             return f'img/groceries/{picture}.svg'
     picture = CATEGORY_PICTURES.get(getattr(item, 'category', ''), 'bag')
     return f'img/groceries/{picture}.svg'
+
+
+@register.filter
+def subtract(value, amount):
+    """value - amount for Decimal money values."""
+    try:
+        return Decimal(str(value)) - Decimal(str(amount))
+    except (InvalidOperation, TypeError, ValueError):
+        return ''

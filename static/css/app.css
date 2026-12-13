@@ -766,3 +766,27 @@ footer.site-footer {
     .item-tools .btn { width: 36px; min-height: 40px; }
     .item-sub { font-size: 15px; margin-right: 0; }
 }
+
+/* --------------------------------------------------------------------------
+   Compare stores
+   -------------------------------------------------------------------------- */
+.compare-best h2 { margin: 8px 0 4px; }
+.compare-best .stat-strip { margin: 16px 0 12px; }
+.compare-best .stat-value.ok { color: var(--progress-text); }
+.compare-best .stat-value.over { color: var(--error); }
+.compare-list { list-style: none; padding: 0; margin: 0; }
+.compare-list li { border-bottom: 1px solid var(--line); }
+.compare-list li:last-child { border-bottom: 0; }
+.compare-list summary { display: flex; align-items: center; gap: 12px; padding: 14px 4px; cursor: pointer; list-style: none; min-height: 44px; }
+.compare-list summary::-webkit-details-marker { display: none; }
+.compare-list .rank { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--surface-2); font-weight: 600; flex: none; }
+.compare-list li:first-child .rank { background: var(--navy); color: var(--cream); }
+.compare-store { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.compare-total { display: flex; flex-direction: column; align-items: flex-end; }
+.compare-list details[open] summary { border-bottom: 1px dashed var(--line); }
+.compare-list .table-wrap { margin: 8px 0 16px; }
+.warn-text { color: var(--warn); }
+@media (max-width: 560px) {
+    .compare-list summary .pill { display: none; }
+    .compare-list th:nth-child(3), .compare-list td:nth-child(3) { display: none; }
+}
