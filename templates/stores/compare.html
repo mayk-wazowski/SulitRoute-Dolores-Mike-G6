@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% load static shopping_ui %}
+
+{% block title %}Compare stores - {{ shopping_list.name }} - Sulit Route{% endblock %}
+
+{% block band %}
+<header class="band">
+    <div class="band-inner">
+        <a class="back-link" href="{% url 'shopping:list_detail' shopping_list.pk %}"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg> {{ shopping_list.name }}</a>
+        <p class="eyebrow"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-pin"/></svg> Compare stores</p>
+        <h1>Where is "{{ shopping_list.name }}" cheapest?</h1>
+        <div class="chips">
+            <span class="chip"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg>{{ matched_count }} of {{ shopping_list.items.count }} item{{ shopping_list.items.count|pluralize }} priced</span>
+            <span class="chip"><svg class="icon" aria-hidden="true"><use href="#i-wallet"/></svg>Budget {{ shopping_list.budget|peso }}</span>
+            <span class="chip"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>Sample prices, Cebu stores</span>
+        </div>
+    </div>
+</header>
+{% endblock %}
+{% block main_class %} overlap{% endblock %}
+
+{% block content %}
+{% if not cheapest or not matched_count %}
+<section class="card">
+    <div class="empty">
+        {% include "partials/basket.svg.html" %}
+        <h2>Nothing to compare yet</h2>
+        <p>{% if not cheapest %}No store prices are loaded yet.{% else %}None of your items match our store price list. Try names like rice, eggs, sardines, chicken or cooking oil.{% endif %}</p>
+        <a class="btn btn-primary" href="{% url 'shopping:list_detail' shopping_list.pk %}#add-item">Add items</a>
+    </div>
+</section>
+{% else %}
+<section class="card card-elevated compare-best" aria-labelledby="best-head">
+    <span class="pill pill-ok">Cheapest</span>
+    <h2 id="best-head">{{ cheapest.store.name }}</h2>
+    <p class="muted">{{ cheapest.store.address }}{% if cheapest.store.opening_hours %} · {{ cheapest.store.opening_hours }}{% endif %}</p>
+    <div class="stat-strip">
+        <div><div class="stat-label">Estimated total</div><div class="stat-value">{{ cheapest.total|peso }}</div></div>
+        <div><div class="stat-label">You save vs {{ priciest.store.chain }}</div><div class="stat-value">{{ cheapest.savings|peso }}</div></div>
+        <div><div class="stat-label">Budget</div><div class="stat-value {% if cheapest.fits_budget %}ok{% else %}over{% endif %}">{% if cheapest.fits_budget %}Fits{% else %}Over{% endif %}</div></div>
+    </div>
+    <p class="small muted">
+        {% if cheapest.fits_budget %}{{ shopping_list.budget|subtract:cheapest.total|peso }} left from your {{ shopping_list.budget|peso }} budget.{% else %}{{ cheapest.total|subtract:shopping_list.budget|peso }} over your {{ shopping_list.budget|peso }} budget.{% endif %}
+        {% if cheapest.missing %} {{ cheapest.missing }} item{{ cheapest.missing|pluralize }} not available here.{% endif %}
+        Most expensive: {{ priciest.store.name }} at {{ priciest.total|peso }}.
+    </p>
+</section>
+
+<section class="card" aria-labelledby="rank-head">
+    <div class="card-title"><h2 id="rank-head">All stores, cheapest first</h2></div>
+    <ol class="compare-list">
+    {% for r in results %}
+        <li>
+            <details{% if forloop.first %} open{% endif %}>
+                <summary>
+                    <span class="rank">{{ forloop.counter }}</span>
+                    <span class="compare-store"><strong>{{ r.store.name }}</strong><span class="small muted">{{ r.store.city }}{% if r.missing %} · <span class="warn-text">{{ r.missing }} missing</span>{% endif %}</span></span>
+                    <span class="compare-total num"><strong>{{ r.total|peso }}</strong>{% if not forloop.first and r.missing == cheapest.missing %}<span class="small muted">+{{ r.total|subtract:cheapest.total|peso }}</span>{% endif %}</span>
+                    <span class="pill {% if r.fits_budget %}pill-ok{% else %}pill-over{% endif %}">{% if r.fits_budget %}In budget{% else %}Over{% endif %}</span>
+                </summary>
+                <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Your item</th><th>Matched product</th><th class="num">Price</th><th class="num">Cost</th></tr></thead>
+                    <tbody>
+                    {% for line in r.lines %}
+                        <tr>
+                            <td>{{ line.item.name }}<div class="small muted">{{ line.item.quantity|floatformat:"-2" }} {{ line.item.unit }}</div></td>
+                            <td>{{ line.product.name }}<div class="small muted">× {{ line.units|floatformat:"-2" }} {{ line.product.unit }}</div></td>
+                            <td class="num">{% if line.price %}{{ line.price|peso }}{% else %}-{% endif %}</td>
+                            <td class="num">{% if line.cost is not None %}{{ line.cost|peso }}{% else %}<span class="warn-text">{{ line.reason }}</span>{% endif %}</td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+                </div>
+            </details>
+        </li>
+    {% endfor %}
+    </ol>
+</section>
+
+{% if unmatched %}
+<section class="card" aria-labelledby="miss-head">
+    <h2 id="miss-head"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg> Not in our price list</h2>
+    <p class="muted small">These items are left out of every store total above.</p>
+    <ul>{% for item in unmatched %}<li>{{ item.name }} <span class="muted">({{ item.subtotal|peso }} your estimate)</span></li>{% endfor %}</ul>
+</section>
+{% endif %}
+<p class="small muted center">Prices are sample data for 8 Cebu supermarkets (recorded Dec 2026), not live store prices. Item quantities are converted to product sizes where possible.</p>
+{% endif %}
+{% endblock %}

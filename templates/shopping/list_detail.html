@@ -19,6 +19,7 @@
             </div>
             {% if can_edit %}
             <div class="actions band-actions">
+                <a class="btn btn-mint" href="{% url 'shopping:list_compare' l.pk %}"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> Compare stores</a>
                 <a class="btn btn-outline-light" href="{% url 'shopping:list_edit' l.pk %}"><svg class="icon" aria-hidden="true"><use href="#i-edit"/></svg> Edit list</a>
                 <a class="btn btn-outline-light" href="{% url 'shopping:list_delete' l.pk %}"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg> Delete</a>
             </div>
