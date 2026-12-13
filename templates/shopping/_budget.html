@@ -1,3 +1,4 @@
+{% load shopping_ui %}
 {# Budget progress for one list. Expects: l (ShoppingList) #}
 {% with status=l.budget_status %}
 <div class="meter {% if status != 'ok' %}{{ status }}{% endif %}"
@@ -6,9 +7,9 @@
 </div>
 <div class="meter-text {% if status != 'ok' %}{{ status }}{% endif %}">
     {% if l.is_over_budget %}
-        ₱{{ l.over_by|floatformat:2 }} over budget
+        {{ l.over_by|peso }} over budget
     {% else %}
-        {{ l.budget_used_percent }}% of budget used · ₱{{ l.remaining|floatformat:2 }} left
+        {{ l.budget_used_percent }}% of budget used · {{ l.remaining|peso }} left
     {% endif %}
 </div>
 {% endwith %}
