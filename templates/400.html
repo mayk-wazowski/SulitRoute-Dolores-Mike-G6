@@ -3,11 +3,12 @@
 {% block title %}Bad request - SulitRoute{% endblock %}
 
 {% block content %}
-<div class="narrow">
-<div class="card">
-    <h1>Bad request (400)</h1>
-    <p>Something about that request was not valid. Please go back and try again.</p>
-    <p><a href="{% url 'accounts:dashboard' %}" class="btn">Back to dashboard</a></p>
-</div>
+<div class="narrow-md" style="padding-top: 24px">
+    <div class="card card-elevated error-page">
+        <div class="error-code">400</div>
+        <h1 style="font-size: 26px">Bad request</h1>
+        <p>Something about that request was not valid. Please go back and try again.</p>
+        <a href="{% url 'accounts:dashboard' %}" class="btn btn-primary"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg> Back to home</a>
+    </div>
 </div>
 {% endblock %}

@@ -1,26 +1,33 @@
 {% extends "base.html" %}
+{% load shopping_ui %}
 
 {% block title %}Admin home - Sulit Route{% endblock %}
 
-{% block content %}
-<div class="page-head">
-    <div>
-        <h1>Admin dashboard</h1>
-        <p class="muted">Welcome, {{ user.first_name|default:user.username }}. You are signed in as an administrator.</p>
+{% block band %}
+<header class="band">
+    <div class="band-inner band-row">
+        <div>
+            <p class="eyebrow"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-shield"/></svg> Administrator</p>
+            <h1>Admin dashboard</h1>
+            <p>Welcome, {{ user.first_name|default:user.username }}. Here's how shoppers are using Sulit Route.</p>
+        </div>
+        <a class="btn btn-outline-light" href="/admin/">Open Django admin</a>
     </div>
-    <a class="btn btn-secondary" href="/admin/">Open Django admin</a>
-</div>
+</header>
+{% endblock %}
+{% block main_class %} overlap{% endblock %}
 
+{% block content %}
 <div class="grid grid-4">
-    <div class="card"><div class="stat-label">Registered users</div><div class="stat-value">{{ user_count }}</div></div>
-    <div class="card"><div class="stat-label">Shoppers</div><div class="stat-value">{{ shopper_count }}</div></div>
-    <div class="card"><div class="stat-label">Shopping lists</div><div class="stat-value">{{ list_count }}</div></div>
-    <div class="card"><div class="stat-label">Items listed</div><div class="stat-value">{{ item_count }}</div></div>
+    <div class="tile card-elevated"><span class="tile-icon tint-navy" aria-hidden="true"><svg class="icon"><use href="#i-users"/></svg></span><div><div class="stat-label">Registered users</div><div class="stat-value">{{ user_count }}</div></div></div>
+    <div class="tile card-elevated"><span class="tile-icon tint-blue" aria-hidden="true"><svg class="icon"><use href="#i-user"/></svg></span><div><div class="stat-label">Shoppers</div><div class="stat-value">{{ shopper_count }}</div></div></div>
+    <div class="tile card-elevated"><span class="tile-icon tint-green" aria-hidden="true"><svg class="icon"><use href="#i-list"/></svg></span><div><div class="stat-label">Shopping lists</div><div class="stat-value">{{ list_count }}</div></div></div>
+    <div class="tile card-elevated"><span class="tile-icon tint-orange" aria-hidden="true"><svg class="icon"><use href="#i-cart"/></svg></span><div><div class="stat-label">Items listed</div><div class="stat-value">{{ item_count }}</div></div></div>
 </div>
 
 <div class="section-head">
     <h2>Recent shopping lists</h2>
-    <a href="{% url 'shopping:admin_list_index' %}">View all</a>
+    <a href="{% url 'shopping:admin_list_index' %}">View all <svg class="icon icon-sm" aria-hidden="true"><use href="#i-next"/></svg></a>
 </div>
 <div class="card">
     {% if recent_lists %}
@@ -33,8 +40,8 @@
                     <td><a href="{{ l.get_absolute_url }}">{{ l.name }}</a></td>
                     <td>{{ l.owner.username }}</td>
                     <td class="num">{{ l.item_count }}</td>
-                    <td class="num">₱{{ l.budget|floatformat:2 }}</td>
-                    <td class="num">₱{{ l.estimated_total|floatformat:2 }}</td>
+                    <td class="num">{{ l.budget|peso }}</td>
+                    <td class="num">{{ l.estimated_total|peso }}</td>
                 </tr>
             {% endfor %}
             </tbody>

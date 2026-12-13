@@ -1,16 +1,31 @@
-{# Grid of list cards. Expects: lists #}
+{% load shopping_ui %}
+{# Grid of list cards. Expects: lists. Optional: show_new (adds a "New list" card). #}
 <div class="grid grid-3">
     {% for l in lists %}
-        <a class="card card-link" href="{{ l.get_absolute_url }}">
-            <div class="actions" style="justify-content: space-between; flex-wrap: nowrap">
-                <h3 style="margin:0">{{ l.name }}</h3>
-                {% include "shopping/_status_pill.html" %}
+        {% with status=l.budget_status count=l.items.all|length %}
+        <a class="card card-link list-card" href="{{ l.get_absolute_url }}">
+            <div class="list-card-body">
+                <div class="list-card-top">
+                    <span class="tile-icon {% if status == 'over' %}tint-orange{% elif status == 'warn' %}tint-orange{% else %}tint-navy{% endif %}" aria-hidden="true"><svg class="icon"><use href="#c-bag"/></svg></span>
+                    <div class="grow">
+                        <h3>{{ l.name }}</h3>
+                        <span class="chip small"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>{% if l.shopping_date %}{{ l.shopping_date|date:"D, M j" }}{% else %}No date{% endif %}</span>
+                    </div>
+                    {% include "shopping/_status_pill.html" %}
+                </div>
+                <div class="list-card-money">
+                    <strong>{{ l.estimated_total|peso }}</strong><span>of {{ l.budget|peso }}</span>
+                </div>
+                <div class="meter {% if status != 'ok' %}{{ status }}{% endif %}" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ l.budget_used_percent }}" aria-label="Budget used"><span style="width: {{ l.budget_used_percent }}%"></span></div>
             </div>
-            <p class="small muted" style="margin: 4px 0 0">
-                {{ l.items.all|length }} item{{ l.items.all|length|pluralize }} · ₱{{ l.estimated_total|floatformat:2 }} of ₱{{ l.budget|floatformat:2 }}
-                {% if l.shopping_date %} · {{ l.shopping_date|date:"M j" }}{% endif %}
-            </p>
-            {% include "shopping/_budget.html" %}
+            <div class="list-card-foot">
+                <span class="muted">{{ count }} item{{ count|pluralize }}</span>
+                <span class="left {% if status != 'ok' %}{{ status }}{% endif %}">{% if l.is_over_budget %}{{ l.over_by|peso }} over{% else %}{{ l.remaining|peso }} left{% endif %}</span>
+            </div>
         </a>
+        {% endwith %}
     {% endfor %}
+    {% if show_new %}
+        <a class="new-list-card" href="{% url 'shopping:list_create' %}"><svg class="icon icon-lg" aria-hidden="true"><use href="#i-plus"/></svg> New list</a>
+    {% endif %}
 </div>

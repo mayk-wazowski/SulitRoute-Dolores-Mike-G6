@@ -2,28 +2,32 @@
 
 {% block title %}Edit Profile - SulitRoute{% endblock %}
 
-{% block content %}
-<div class="page-head">
-    <div>
+{% block band %}
+<header class="band">
+    <div class="band-inner">
+        <a class="back-link" href="{% url 'accounts:profile' %}"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg> Profile</a>
         <h1>Edit profile</h1>
-        <p class="muted">Update your name, email, contact number, or photo.</p>
+        <p>Update your name, email, contact number, or photo.</p>
     </div>
-</div>
+</header>
+{% endblock %}
+{% block main_class %} overlap{% endblock %}
 
+{% block content %}
 <form method="post" enctype="multipart/form-data" novalidate>
     {% csrf_token %}
     <div class="grid grid-2">
-        <div class="card">
+        <div class="card card-elevated">
             <h2>Account</h2>
             {% include "partials/form_fields.html" with form=user_form %}
         </div>
-        <div class="card">
+        <div class="card card-elevated">
             <h2>Profile</h2>
             {% include "partials/form_fields.html" with form=profile_form %}
         </div>
     </div>
-    <div class="actions">
-        <button type="submit" class="btn">Save changes</button>
+    <div class="form-actions" style="margin-top: 20px">
+        <button type="submit" class="btn btn-primary">Save changes</button>
         <a href="{% url 'accounts:profile' %}" class="btn btn-secondary">Cancel</a>
     </div>
 </form>

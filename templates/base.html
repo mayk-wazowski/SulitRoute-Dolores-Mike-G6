@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#14295C">
     <title>{% block title %}Sulit Route{% endblock %}</title>
     <script>
         /* Apply the saved theme before the page paints. */
@@ -14,21 +15,25 @@
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Lexend:wght@400;500&family=Poppins:wght@600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Lexend:wght@400;500;600&family=Poppins:wght@600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{% static 'css/app.css' %}">
 </head>
 {% with url_name=request.resolver_match.url_name app_name=request.resolver_match.app_name %}
 <body{% if user.is_authenticated %} class="has-tabbar"{% endif %}>
+    <a class="skip-link" href="#main">Skip to content</a>
     {% include "partials/icons.html" %}
     <header class="topbar">
         <nav class="topbar-inner" aria-label="Main">
-            <a class="logo" href="{% url 'accounts:dashboard' %}">Sulit Route</a>
+            <a class="logo" href="{% url 'accounts:dashboard' %}">
+                <span class="logo-mark" aria-hidden="true"><svg class="icon"><use href="#i-route"/></svg></span>
+                Sulit Route
+            </a>
             {% if user.is_authenticated %}
-                <a class="nav-link desktop-only{% if 'dashboard' in url_name %} active{% endif %}" href="{% url 'accounts:dashboard' %}">
+                <a class="nav-link desktop-only{% if 'dashboard' in url_name %} active{% endif %}" href="{% url 'accounts:dashboard' %}"{% if 'dashboard' in url_name %} aria-current="page"{% endif %}>
                     <svg class="icon"><use href="#i-home"/></svg> Home
                 </a>
                 {% include "partials/nav_extra.html" with variant="top" %}
-                <a class="nav-link desktop-only{% if app_name == 'accounts' and 'profile' in url_name %} active{% endif %}" href="{% url 'accounts:profile' %}">
+                <a class="nav-link desktop-only{% if app_name == 'accounts' and 'profile' in url_name %} active{% endif %}" href="{% url 'accounts:profile' %}"{% if app_name == 'accounts' and 'profile' in url_name %} aria-current="page"{% endif %}>
                     <svg class="icon"><use href="#i-user"/></svg> {{ user.first_name|default:user.username }}
                 </a>
                 <form method="post" action="{% url 'accounts:logout' %}">
@@ -37,6 +42,11 @@
                         <svg class="icon"><use href="#i-logout"/></svg><span class="desktop-only">Log out</span>
                     </button>
                 </form>
+                {% if user.profile.role != 'admin' %}
+                <a class="nav-link nav-cta desktop-only" href="{% url 'shopping:list_create' %}">
+                    <svg class="icon"><use href="#i-plus"/></svg> New list
+                </a>
+                {% endif %}
             {% else %}
                 <a class="nav-link{% if url_name == 'login' %} active{% endif %}" href="{% url 'accounts:login' %}">Log in</a>
                 <a class="nav-link{% if url_name == 'register' %} active{% endif %}" href="{% url 'accounts:register' %}">Sign up</a>
@@ -45,21 +55,25 @@
     </header>
 
     {% block body %}
-    <main class="container">
+    {% block band %}{% endblock %}
+    <main id="main" class="container{% block main_class %}{% endblock %}">
         {% include "partials/messages.html" %}
         {% block content %}{% endblock %}
     </main>
-    <footer class="site-footer">Sulit Route · Smart grocery route optimizer</footer>
+    <footer class="site-footer">
+        <span>Sulit Route · Smart grocery route optimizer</span>
+        <span>Prices are estimates you enter.</span>
+    </footer>
     {% endblock %}
 
     {% if user.is_authenticated %}
     <nav class="tabbar" aria-label="Tabs">
         <a href="{% url 'accounts:dashboard' %}"{% if 'dashboard' in url_name %} class="active" aria-current="page"{% endif %}>
-            <svg class="icon"><use href="#i-home"/></svg> Home
+            <span class="tab-icon"><svg class="icon"><use href="#i-home"/></svg></span> Home
         </a>
         {% include "partials/nav_extra.html" with variant="tab" %}
         <a href="{% url 'accounts:profile' %}"{% if app_name == 'accounts' and 'profile' in url_name %} class="active" aria-current="page"{% endif %}>
-            <svg class="icon"><use href="#i-user"/></svg> Profile
+            <span class="tab-icon"><svg class="icon"><use href="#i-user"/></svg></span> Profile
         </a>
     </nav>
     {% endif %}

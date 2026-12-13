@@ -6,10 +6,10 @@
 {% endif %}
 {% if variant == "tab" %}
     <a href="{{ lists_url }}"{% if request.resolver_match.app_name == 'shopping' %} class="active" aria-current="page"{% endif %}>
-        <svg class="icon"><use href="#i-list"/></svg> Lists
+        <span class="tab-icon"><svg class="icon"><use href="#i-list"/></svg></span> Lists
     </a>
 {% else %}
-    <a class="nav-link desktop-only{% if request.resolver_match.app_name == 'shopping' %} active{% endif %}" href="{{ lists_url }}">
+    <a class="nav-link desktop-only{% if request.resolver_match.app_name == 'shopping' %} active{% endif %}" href="{{ lists_url }}"{% if request.resolver_match.app_name == 'shopping' %} aria-current="page"{% endif %}>
         <svg class="icon"><use href="#i-list"/></svg> {{ lists_label }}
     </a>
 {% endif %}
