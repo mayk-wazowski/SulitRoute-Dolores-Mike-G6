@@ -1,0 +1,12 @@
+{# Navy brand panel for the log in and sign up pages. Expects: heading #}
+<section class="auth-brand" aria-label="About Sulit Route">
+    <p class="eyebrow">Smart grocery route optimizer</p>
+    <h1>{{ heading }}</h1>
+    <p class="lead">Build your shopping list, set a budget and see your total before you reach the counter.</p>
+    <ul class="perks">
+        <li><span class="tile-icon" aria-hidden="true"><svg class="icon"><use href="#i-list"/></svg></span> Lists grouped by aisle, so nothing gets missed</li>
+        <li><span class="tile-icon" aria-hidden="true"><svg class="icon"><use href="#i-wallet"/></svg></span> A live budget that warns you before you overspend</li>
+        <li><span class="tile-icon" aria-hidden="true"><svg class="icon"><use href="#i-cart"/></svg></span> Tick items off as they go in your cart</li>
+    </ul>
+    {% include "partials/route_art.svg.html" %}
+</section>

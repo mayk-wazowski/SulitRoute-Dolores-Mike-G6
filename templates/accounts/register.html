@@ -3,25 +3,20 @@
 {% block title %}Sign up - Sulit Route{% endblock %}
 
 {% block body %}
-<main class="auth-wrap">
-    <span class="deco deco-1" aria-hidden="true"></span>
-    <span class="deco deco-2" aria-hidden="true"></span>
-    <span class="deco deco-3" aria-hidden="true"></span>
-    <div class="narrow">
-        <div class="auth-head">
-            {% include "partials/basket.svg.html" %}
-            <h1>Create your account</h1>
-            <p>Build a shopping list, set a budget and save on every trip.</p>
-        </div>
-        {% include "partials/messages.html" %}
+<main id="main" class="auth">
+    {% include "accounts/_auth_brand.html" with heading="Every peso counts. Start your first smart grocery trip." %}
+    <div class="auth-form">
         <div class="card">
+            <h2>Create your account</h2>
+            <p class="muted" style="margin: 0 0 20px">It's free and takes less than a minute.</p>
+            {% include "partials/messages.html" %}
             <form method="post" novalidate>
                 {% csrf_token %}
                 {% include "partials/form_fields.html" %}
-                <button type="submit" class="btn btn-block">Sign up</button>
+                <button type="submit" class="btn btn-primary btn-block">Sign up</button>
             </form>
+            <p class="switch">Already have an account? <a href="{% url 'accounts:login' %}">Log in</a></p>
         </div>
-        <p class="muted small center">Already have an account? <a href="{% url 'accounts:login' %}">Log in</a></p>
     </div>
 </main>
 {% endblock %}
