@@ -2,17 +2,22 @@
 
 {% block title %}Profile - Sulit Route{% endblock %}
 
-{% block content %}
-<div class="page-head">
-    <div>
-        <h1>Profile</h1>
-        <p class="muted">Your account details and display settings.</p>
+{% block band %}
+<header class="band">
+    <div class="band-inner band-row">
+        <div>
+            <h1>Profile</h1>
+            <p>Your account details and display settings.</p>
+        </div>
+        <a href="{% url 'accounts:profile_edit' %}" class="btn btn-outline-light"><svg class="icon" aria-hidden="true"><use href="#i-edit"/></svg> Edit profile</a>
     </div>
-    <a href="{% url 'accounts:profile_edit' %}" class="btn btn-secondary"><svg class="icon"><use href="#i-edit"/></svg> Edit profile</a>
-</div>
+</header>
+{% endblock %}
+{% block main_class %} overlap{% endblock %}
 
+{% block content %}
 <div class="grid grid-2">
-    <div class="card">
+    <div class="card card-elevated">
         <div class="profile-head">
             {% if prof.photo %}
                 <img class="avatar" src="{{ prof.photo.url }}" alt="Profile photo of {{ user.username }}">
@@ -25,20 +30,26 @@
             </div>
         </div>
         <dl class="details">
-            <dt>Username</dt><dd>{{ user.username }}</dd>
-            <dt>Email</dt><dd>{{ user.email|default:"Not set" }}</dd>
-            <dt>Contact number</dt><dd>{{ prof.contact_number|default:"Not set" }}</dd>
-            <dt>Member since</dt><dd>{{ user.date_joined|date:"M j, Y" }}</dd>
+            <dt><svg class="icon icon-sm" aria-hidden="true"><use href="#i-user"/></svg> Username</dt><dd>{{ user.username }}</dd>
+            <dt><svg class="icon icon-sm" aria-hidden="true"><use href="#i-list"/></svg> Email</dt><dd>{{ user.email|default:"Not set" }}</dd>
+            <dt><svg class="icon icon-sm" aria-hidden="true"><use href="#i-pin"/></svg> Contact number</dt><dd>{{ prof.contact_number|default:"Not set" }}</dd>
+            <dt><svg class="icon icon-sm" aria-hidden="true"><use href="#i-calendar"/></svg> Member since</dt><dd>{{ user.date_joined|date:"M j, Y" }}</dd>
         </dl>
     </div>
 
-    <div class="card">
-        <h2>Settings</h2>
-        <p class="muted small">Theme applies to the whole app. Changes save automatically.</p>
+    <div class="card card-elevated">
+        <h2 style="display: flex; gap: 10px; align-items: center"><span class="tile-icon tint-purple" aria-hidden="true"><svg class="icon"><use href="#i-palette"/></svg></span> Display theme</h2>
+        <p class="muted small">Applies to the whole app on this device. Changes save automatically.</p>
         <div class="theme-options" role="radiogroup" aria-label="Theme">
-            <button type="button" class="pill" role="radio" data-theme-choice="">Default</button>
-            <button type="button" class="pill" role="radio" data-theme-choice="sepia">Sepia</button>
-            <button type="button" class="pill" role="radio" data-theme-choice="contrast">High contrast</button>
+            <button type="button" class="theme-option" role="radio" data-theme-choice="">
+                <span class="theme-swatch swatch-default" aria-hidden="true">Aa<i></i></span> Default
+            </button>
+            <button type="button" class="theme-option" role="radio" data-theme-choice="sepia">
+                <span class="theme-swatch swatch-sepia" aria-hidden="true">Aa<i></i></span> Sepia
+            </button>
+            <button type="button" class="theme-option" role="radio" data-theme-choice="contrast">
+                <span class="theme-swatch swatch-contrast" aria-hidden="true">Aa<i></i></span> High contrast
+            </button>
         </div>
         <div class="saved-note" id="saved-note" aria-live="polite"></div>
     </div>
