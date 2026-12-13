@@ -2,22 +2,28 @@
 
 {% block title %}My lists - Sulit Route{% endblock %}
 
-{% block content %}
-<div class="page-head">
-    <div>
-        <h1>My shopping lists</h1>
-        <p class="muted">Each list has its own budget. Add items and watch your total.</p>
+{% block band %}
+<header class="band">
+    <div class="band-inner band-row">
+        <div>
+            <h1>My shopping lists</h1>
+            <p>Each list has its own budget. Add items and watch your total.</p>
+        </div>
+        <a class="btn btn-mint" href="{% url 'shopping:list_create' %}"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg> New list</a>
     </div>
-    <a class="btn" href="{% url 'shopping:list_create' %}"><svg class="icon"><use href="#i-plus"/></svg> New list</a>
-</div>
+</header>
+{% endblock %}
+{% block main_class %} overlap{% endblock %}
 
+{% block content %}
 {% if lists %}
-    {% include "shopping/_list_cards.html" %}
+    {% include "shopping/_list_cards.html" with show_new=True %}
 {% else %}
-    <div class="card empty">
+    <div class="card card-elevated empty">
         {% include "partials/basket.svg.html" %}
-        <p>You have no shopping lists yet.</p>
-        <a class="btn" href="{% url 'shopping:list_create' %}">Create your first list</a>
+        <h2>No lists yet</h2>
+        <p>Start with this week's groceries. Set a budget and we'll keep a running total for you.</p>
+        <a class="btn btn-primary" href="{% url 'shopping:list_create' %}"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg> Create your first list</a>
     </div>
 {% endif %}
 {% endblock %}

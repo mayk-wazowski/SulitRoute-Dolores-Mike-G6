@@ -1,0 +1,19 @@
+{% load shopping_ui %}
+{# Budget summary styled as a store receipt. Expects: l (ShoppingList), status #}
+<section class="receipt" aria-label="Budget">
+    <div class="receipt-head">
+        <h2><svg class="icon icon-sm" aria-hidden="true"><use href="#i-receipt"/></svg> Budget</h2>
+        {% include "shopping/_status_pill.html" %}
+    </div>
+    <dl class="receipt-lines">
+        <div><dt>Budget</dt><dd>{{ l.budget|peso }}</dd></div>
+        <div><dt>Estimated total</dt><dd>{{ l.estimated_total|peso }}</dd></div>
+    </dl>
+    <hr class="receipt-rule">
+    <div class="receipt-total {% if status != 'ok' %}{{ status }}{% endif %}">
+        <span>{% if l.is_over_budget %}Over budget by{% else %}Left to spend{% endif %}</span>
+        <strong>{% if l.is_over_budget %}{{ l.over_by|peso }}{% else %}{{ l.remaining|peso }}{% endif %}</strong>
+    </div>
+    {% include "shopping/_budget.html" %}
+    {% if l.notes %}<p class="receipt-note">{{ l.notes|linebreaksbr }}</p>{% endif %}
+</section>
