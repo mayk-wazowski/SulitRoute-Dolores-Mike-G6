@@ -1,3 +1,5 @@
+from decimal import Decimal, InvalidOperation
+
 from django import template
 
 register = template.Library()
@@ -31,3 +33,39 @@ def bought_count(items):
 def to_buy_total(items):
     """Estimated cost of the items not bought yet."""
     return sum((item.subtotal for item in items if not item.is_bought), 0)
+
+
+CATEGORY_ICONS = {
+    'produce': 'leaf',
+    'meat': 'fish',
+    'dairy': 'egg',
+    'grains': 'wheat',
+    'canned': 'can',
+    'condiments': 'bottle',
+    'beverages': 'cup',
+    'snacks': 'cookie',
+    'household': 'spray',
+}
+
+
+@register.filter
+def category_icon(category):
+    """SVG symbol id for an item category (see partials/icons.html)."""
+    return f"c-{CATEGORY_ICONS.get(category, 'bag')}"
+
+
+@register.filter
+def peso(value):
+    """Format a number as pesos with thousands separators, e.g. ₱1,500.00."""
+    try:
+        amount = Decimal(value)
+    except (InvalidOperation, TypeError, ValueError):
+        return value
+    sign = '-' if amount < 0 else ''
+    return f"{sign}₱{abs(amount):,.2f}"
+
+
+@register.filter
+def aisle_total(items):
+    """Estimated cost of a group of items."""
+    return sum((item.subtotal for item in items), 0)
