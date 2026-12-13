@@ -746,3 +746,23 @@ footer.site-footer {
     .list-card-foot { padding: 14px 20px; }
     .add-card .form-row { gap: 0 14px; }
 }
+
+/* Item pictures (Fluent Emoji, MIT) */
+.item { grid-template-columns: auto auto 1fr auto; }
+.item-pic {
+    width: 48px; height: 48px; padding: 7px; border-radius: var(--r-control); flex: none;
+    background: var(--surface-2); border: 1px solid var(--line);
+}
+.item.done .item-pic { opacity: .5; filter: grayscale(.6); }
+@media (max-width: 559px) {
+    .item { grid-template-columns: auto auto 1fr auto; gap: 6px 10px; }
+    .item-pic { width: 42px; height: 42px; padding: 6px; }
+}
+@media (max-width: 559px) {
+    .items { padding: 0 6px 10px; }
+    .item { gap: 6px 8px; padding: 12px 8px; }
+    .item .check { width: 40px; height: 40px; }
+    .item-pic { width: 40px; height: 40px; padding: 5px; }
+    .item-tools .btn { width: 36px; min-height: 40px; }
+    .item-sub { font-size: 15px; margin-right: 0; }
+}

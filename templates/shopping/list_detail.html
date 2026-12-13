@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load shopping_ui %}
+{% load static shopping_ui %}
 
 {% block title %}{{ shopping_list.name }} - Sulit Route{% endblock %}
 
@@ -70,6 +70,7 @@
                             {% else %}
                             <span class="check{% if item.is_bought %} on{% endif %}" aria-label="{% if item.is_bought %}Bought{% else %}Not bought{% endif %}" role="img"><svg class="icon"><use href="#i-check"/></svg></span>
                             {% endif %}
+                            <img class="item-pic" src="{% static item|item_picture %}" alt="" width="44" height="44" loading="lazy">
                             <div class="item-main">
                                 <div class="item-name">{{ item.name }}</div>
                                 <div class="item-meta">{{ item.quantity|floatformat:"-2" }} {{ item.unit }} × {{ item.estimated_price|peso }}{% if item.is_bought %} · In cart{% endif %}</div>
